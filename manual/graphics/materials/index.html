@@ -1,0 +1,4142 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A free, open-source C# 3D engine made for crunching numbers.">
+      
+      
+      
+        <link rel="canonical" href="https://weftengine.github.io/docs/manual/graphics/materials/">
+      
+      
+        <link rel="prev" href="../rendering/">
+      
+      
+        <link rel="next" href="../sky-and-ibl/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/brand/variants/weft-mark-C.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Materials - Weft Engine</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#materials-the-bsdf" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Weft Engine" class="md-header__button md-logo" aria-label="Weft Engine" data-md-component="logo">
+      
+  <img src="../../../assets/brand/weft-mark-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Weft Engine
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Materials
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/weftengine/weft" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    weftengine/weft
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../about/introduction/" class="md-tabs__link">
+          
+  
+  
+  About
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../getting-started/building/" class="md-tabs__link">
+          
+  
+  
+  Getting started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../core/core/" class="md-tabs__link">
+          
+  
+  
+  Manual
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../api/" class="md-tabs__link">
+          
+  
+  
+  API reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../contributing/" class="md-tabs__link">
+          
+  
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Weft Engine" class="md-nav__button md-logo" aria-label="Weft Engine" data-md-component="logo">
+      
+  <img src="../../../assets/brand/weft-mark-dark.svg" alt="logo">
+
+    </a>
+    Weft Engine
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/weftengine/weft" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    weftengine/weft
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    About
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/building/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Samples
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Samples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/samples/viewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/samples/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/samples/mods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/samples/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Manual
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Core
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core/crashes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logs and crash reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core/interop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core/math/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Math and the world
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core/reflection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core/profiling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profiling and SIMD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core/versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native code
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Native code
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../native/bindings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native bindings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../native/native-libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Platform
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../platform/platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../platform/input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../platform/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graphics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Graphics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../graphics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graphics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rendering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rendering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Materials
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Materials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conventions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-lobes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The lobes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#energy-and-the-multiple-scattering-compensation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Energy and the multiple-scattering compensation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Energy and the multiple-scattering compensation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-dfg-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The DFG table
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#in-the-forward-pass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In the forward pass
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="In the forward pass">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-changed-in-the-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changed in the image
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-the-code-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the code is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-gltf-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The glTF layers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The glTF layers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#order-of-the-layers-and-their-energy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order of the layers and their energy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khr_materials_clearcoat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KHR_materials_clearcoat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khr_materials_sheen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KHR_materials_sheen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khr_materials_specular-and-khr_materials_ior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KHR_materials_specular and KHR_materials_ior
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khr_materials_anisotropy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KHR_materials_anisotropy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#texture-coordinates-and-tangents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Texture coordinates and tangents
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-the-forward-pass_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In the forward pass
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-not-done" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is not done
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-another-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding another layer
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sky-and-ibl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sky and image-based lighting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tone-mapping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exposure and tone mapping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Physics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../physics/physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../physics/vehicles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicles and hitches
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../audio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Network
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../network/network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../network/steam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Steam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scripting
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scripting/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scripting/tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks and game time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scripting/tweens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tweens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scripting/runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime and Luau tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_9" id="__nav_4_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Content
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../content/content/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../content/defs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Definitions and schemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../content/packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packages and mods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../content/game-manifest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game manifest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../content/packs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../content/import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset import
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../content/formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../content/assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../content/scenes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../content/prefabs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prefabs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../content/hot-reload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hot reload
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_11" id="__nav_4_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/devtools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dev tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exporting a game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C#
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C#
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/csharp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/csharp/namespaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Namespaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Luau
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Luau
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/luau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/luau/reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/luau/enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/help-wanted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help wanted
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/continuous-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Continuous integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/writing-docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing docs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/icons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editor icons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conventions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-lobes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The lobes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#energy-and-the-multiple-scattering-compensation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Energy and the multiple-scattering compensation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Energy and the multiple-scattering compensation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-dfg-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The DFG table
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#in-the-forward-pass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In the forward pass
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="In the forward pass">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-changed-in-the-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changed in the image
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-the-code-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the code is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-gltf-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The glTF layers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The glTF layers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#order-of-the-layers-and-their-energy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order of the layers and their energy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khr_materials_clearcoat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KHR_materials_clearcoat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khr_materials_sheen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KHR_materials_sheen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khr_materials_specular-and-khr_materials_ior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KHR_materials_specular and KHR_materials_ior
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#khr_materials_anisotropy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KHR_materials_anisotropy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#texture-coordinates-and-tangents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Texture coordinates and tangents
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-the-forward-pass_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In the forward pass
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-not-done" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is not done
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-another-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding another layer
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/weftengine/weft/edit/main/Docs/manual/graphics/materials.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="materials-the-bsdf">Materials: the BSDF<a class="headerlink" href="#materials-the-bsdf" title="Permanent link">&para;</a></h1>
+<p>Every lit surface in the renderer is shaded with one BSDF, written once in <code>Source/Weft.Rendering/Shaders/bsdf.slang</code>. The forward pass lights its pixels with it (<code>forward.slang</code>), and a path
+tracer that checks the renderer against a reference will call the same functions, which is what makes it a valid reference. This page describes the BSDF, how it keeps its energy
+(multiple-scattering compensation and the DFG table it needs), and the units and conventions. <code>Weft.Rendering/BsdfMath.cs</code> is its twin on the CPU, written the same way, and the tests compare the
+shader with it.</p>
+<p>The material layout is glTF's metallic-roughness: base color, metallic, roughness, and the occlusion and emissive terms (see <a href="../rendering/">Rendering</a>), and the layers of the glTF extensions clearcoat, sheen, specular, ior and anisotropy,
+which are more lobes of the same BSDF (<a href="#the-gltf-layers">The glTF layers</a>).</p>
+<h2 id="conventions">Conventions<a class="headerlink" href="#conventions" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Directions point <strong>away from the surface</strong>: <code>N</code> is the normal, <code>V</code> goes toward the viewer, <code>L</code> toward the light, and <code>H = normalize(L + V)</code>. <code>NoV</code>, <code>NoL</code>, <code>NoH</code> and <code>VoH</code> are their dot products.</li>
+<li>A BSDF's value <code>f</code> is per steradian and <strong>does not include the cosine</strong> <code>NoL</code>: the caller multiplies by it. The luminance a light adds is <code>f * illuminance * NoL</code>, with the light's illuminance
+  (lux on a surface perpendicular to the light: the sun's lux, a point light's candela over distance squared, see <a href="../tone-mapping/">Exposure and tone mapping</a>); <code>f</code> in 1/sr times lux is cd/m².</li>
+<li><strong>Roughness</strong> is glTF's perceptual roughness <code>r</code> (0 is a mirror, 1 is fully rough). The GGX functions take <code>alpha = r * r</code>, never below <code>0.002</code> (a perfect mirror has a delta lobe that no point light
+  can show; the forward pass also keeps <code>r</code> at 0.045 or more).</li>
+<li><strong>Base color</strong> is linear. A metal's base color is its reflectance at normal incidence (<code>f0</code>); what is not metal reflects 4 % (<code>f0 = 0.04</code>, a refractive index of 1.5) and has a diffuse color of
+  <code>baseColor * (1 - metallic)</code>.</li>
+</ul>
+<h2 id="the-lobes">The lobes<a class="headerlink" href="#the-lobes" title="Permanent link">&para;</a></h2>
+<p>A surface has a diffuse lobe and a specular lobe.</p>
+<p><strong>Specular:</strong> the Cook-Torrance microfacet lobe <code>D * V * F</code>, with GGX for the normal distribution (Walter, Marschner, Li and Torrance, <em>Microfacet Models for Refraction through Rough Surfaces</em>,
+2007), Smith's height-correlated masking-shadowing (Heitz, <em>Understanding the Masking-Shadowing Function in Microfacet-Based BRDFs</em>, 2014) folded into the visibility term, and Schlick's Fresnel
+(<em>An Inexpensive BRDF Model for Physically-based Rendering</em>, 1994) from <code>f0</code> at normal incidence to <code>f90</code> at grazing angles (<code>f90</code> is 1 for a metallic-roughness material; it is a parameter of the
+surface so that <code>KHR_materials_specular</code> can lower it):</p>
+<div class="highlight"><pre><span></span><code>D(H)        = alpha² / (π (NoH² (alpha² - 1) + 1)²)        (evaluated as alpha² / (π (sin²θH + alpha² cos²θH)²), the same, with sin²θH from |N × H|²)
+V(NoV, NoL) = G2 / (4 NoL NoV) = 0.5 / (NoL sqrt(NoV² (1 - alpha²) + alpha²) + NoV sqrt(NoL² (1 - alpha²) + alpha²))
+F(VoH)      = f0 + (f90 - f0) (1 - VoH)⁵
+</code></pre></div>
+<p><strong>Diffuse:</strong> Lambert's <code>diffuseColor / π</code>, as the engine always had it, times a weight that takes the light the specular lobe reflects out of the diffuse one (below). The glTF specification
+describes the same two lobes (its appendix on the BRDF).</p>
+<p>The BSDF is <code>f = diffuse + specular * specularScale</code>, where <code>specularScale</code> and the diffuse weight come from the energy of the surface at the angle it is seen from.</p>
+<h2 id="energy-and-the-multiple-scattering-compensation">Energy and the multiple-scattering compensation<a class="headerlink" href="#energy-and-the-multiple-scattering-compensation" title="Permanent link">&para;</a></h2>
+<p>A microfacet model computes the light that bounces <strong>once</strong> off a microfacet. On a rough surface some of that light is blocked by the neighbouring facets and would have bounced a second time,
+which the model drops, so a rough metal comes out darker than it should: the albedo of the roughest GGX seen head on is exactly <code>1 - ln 2 = 0.31</code>, so it loses more than two thirds of the light.
+(<code>BsdfMathTests</code> integrates this and compares with that number.)</p>
+<p>The renderer gives that light back with the closed form of Fdez-Aguera (<em>A Multiple-Scattering Microfacet Model for Real-Time Image-Based Lighting</em>, 2019), which is built on the split-sum
+integrals of Karis (<em>Real Shading in Unreal Engine 4</em>, 2013). Two other methods are common. Turquin's (<em>Practical multiple scattering compensation for microfacet models</em>, 2019) scales the lobe by
+<code>1 + f0 (1 / Ess - 1)</code> and needs only the table <code>Ess</code>. Kulla and Conty's (<em>Revisiting Physically Based Shading at Imageworks</em>, 2017) adds a separate lobe and needs a second, one-dimensional table
+(the average albedo) besides <code>Ess</code>. For a white metal Fdez-Aguera's and Turquin's scales are both <code>1 / Ess</code>; Fdez-Aguera's also accounts for the Fresnel average of a coloured metal and of a dielectric, and
+gives how much is left for the diffuse lobe from the same quantities, which is why it is used.</p>
+<p>Two things differ from the paper by choice (a third, in the ambient term, is described <a href="#in-the-forward-pass">below</a>):</p>
+<ul>
+<li>The paper gives the compensation for image-based lighting (the multiple-scattered light is diffuse-like and is multiplied by the irradiance). Here the same ratio is used as a <strong>scale of the
+  specular lobe for punctual lights</strong> too, which the paper does not cover (it is the approach of Turquin's paper, with Fdez-Aguera's Fresnel-aware ratio), so that the sun and the point lights agree
+  with the ambient term and with the furnace.</li>
+<li>The single-scattering albedo is Karis's plain <code>FssEss = f0 · A + f90 · B</code>. The paper writes the first term with a roughness-dependent Fresnel (<code>kS = f0 + (max(1 - roughness, f0) - f0) (1 - NoV)⁵</code>)
+  in place of <code>f0</code>; that is a fit to make smooth dielectrics reflect less at grazing angles and is not needed with a table that already integrates the Fresnel exactly, so it is left out. The
+  lobe the lights see and the albedo the ambient term uses then come from the same <code>A</code> and <code>B</code>.</li>
+</ul>
+<p>For a view angle <code>NoV</code> and a roughness, two numbers <code>A</code> and <code>B</code> (next section) give the <strong>single-scattering albedo</strong>: what the specular lobe reflects of a uniform white environment, seen from there.</p>
+<div class="highlight"><pre><span></span><code>Ess    = A + B                          the albedo of a lobe whose Fresnel is 1
+Ems    = 1 - Ess                        the light that is not reflected after one bounce
+FssEss = f0 · A + f90 · B               the albedo of the single-scattering lobe, with the real Fresnel
+Favg   = f0 + (f90 - f0) / 21           the Fresnel averaged over the hemisphere (Schlick's, cosine weighted)
+FmsEms = FssEss · Ems · Favg / (1 - Favg · Ems)     what bounces more than once, summed over every number of bounces
+</code></pre></div>
+<ul>
+<li>The <strong>specular lobe is scaled</strong> by <code>1 + FmsEms / FssEss = 1 + Ems · Favg / (1 - Favg · Ems)</code>, per color channel. A mirror has <code>Ems = 0</code> and is not changed; for a white metal <code>Favg = 1</code> and the scale is
+  <code>1 / Ess</code>, so the lobe reflects exactly what arrives.</li>
+<li>The specular lobes together reflect <code>specularAlbedo = FssEss + FmsEms</code> of a white environment; the <strong>diffuse lobe gets what is left</strong>, <code>diffuseWeight = 1 - specularAlbedo</code>. A white dielectric is
+  therefore at 1 in a white environment, with or without the compensation, and no surface can reflect more than it receives.</li>
+</ul>
+<p><code>RenderSettings.Debug = DebugView.SingleScattering</code> shades without the compensation (the scale is 1 and the weight is <code>1 - FssEss</code>), to see what it adds: rough metals are darker there, the more the rougher.</p>
+<h3 id="the-dfg-table">The DFG table<a class="headerlink" href="#the-dfg-table" title="Permanent link">&para;</a></h3>
+<p><code>A</code> and <code>B</code> depend only on <code>NoV</code> and the roughness, so a table of them serves every material (a "DFG" table, from the three terms of the BRDF it integrates; Karis's <em>split sum</em>):</p>
+<div class="highlight"><pre><span></span><code>A = ∫ (1 - (1 - VoH)⁵) · D · V · NoL dL
+B = ∫      (1 - VoH)⁵   · D · V · NoL dL          (over the hemisphere of light directions L)
+</code></pre></div>
+<p>so that <code>f0 · A + f90 · B</code> is the albedo of a Schlick Fresnel <code>f0 + (f90 - f0)(1 - VoH)⁵</code>, which can be written <code>f0 (1 - (1 - VoH)⁵) + f90 (1 - VoH)⁵</code>. They are integrated by importance sampling GGX's normals (<code>bsdfImportanceSampleGgx</code>): with the density <code>D · NoH / (4 VoH)</code>
+of the light direction, the weight of a sample is <code>V · NoL · 4 VoH / NoH</code>, and the <code>D</code> cancels.</p>
+<ul>
+<li><strong>What it is:</strong> a 128 x 128 texture, <code>R16G16B16A16_SFLOAT</code> (a storage-image format every device has to support, declared in the shader, so no optional device feature is needed), <code>A</code> in red and <code>B</code> in green, and in blue the albedo of the sheen layer's lobe
+  (<a href="#khr_materials_sheen">KHR_materials_sheen</a>: it has the same two axes, with the sheen's roughness in place of the base's). Texel <code>(x, y)</code> holds <code>NoV = x / 127</code> (kept off 0, at 0.001, so that the view vector of the integration is not degenerate) and roughness <code>y / 127</code>, so the edges of the table are
+  exact values; a lookup at <code>(NoV, roughness)</code> reads it at <code>((NoV, roughness) · 127 + 0.5) / 128</code> with a linear sampler (<code>sampleDfg</code> in <code>common.slang</code>).</li>
+<li><strong>How it is made:</strong> by a compute shader (<code>dfg.slang</code>), once per device, the first time a <code>SceneRenderer</code> is created; every renderer of the device shares the table (<code>DfgLut.Acquire</code> counts them and
+  frees the table with the last), and it is read through the bindless heap (<code>GpuFrameData.DfgTexture</code> and <code>DfgSampler</code>). It takes 2048 points of a Hammersley set per texel; that is 33 million
+  samples, a few milliseconds on a GPU and a fraction of a second on a software rasterizer. When <code>dfg.slang</code> or <code>bsdf.slang</code> is edited while the program runs, the table is generated again in place (a compile error goes to <code>ShaderLibrary.Errors</code> and the old table stays). If it cannot be made (a lost device), the renderer's constructor throws and nothing stays allocated.</li>
+<li><strong>How accurate it is:</strong> <code>BsdfMath.IntegrateDfg</code> is the same integration on the CPU in double precision, with the same sample points. The tests compare every texel of the GPU's table with it (the worst
+  differ by 0.0006 on a software rasterizer and 0.0011 on a discrete GPU: the rounding of a half float and the GPU's trigonometry; the tolerance is 0.002), the CPU integration with a brute-force quadrature that does not use importance sampling (within 0.004 at its
+  worst, for rough surfaces seen at a grazing angle; the tolerance is 0.005), and with the closed form <code>1 - ln 2</code> at <code>alpha = 1</code>, <code>NoV = 1</code>. The <em>shader's</em> BSDF is checked against <code>BsdfReference</code>, a second
+  implementation in the tests that shares no formula with the shader or the twin (D in its tangent form, V from Smith's Lambda function, the albedo integrated over the half vector): the specular lobe's albedo
+  agrees to 0.0005 (tolerance 0.003) from roughness 0.05 to 1 and from NoV 0.05 to 1, and the <code>A + B</code> the renderer reads from the table is that integral's <code>Ess</code> to within 0.007 (tolerance 0.01; the bilinear
+  lookup is least accurate at grazing angles).</li>
+</ul>
+<p>The same table completes the split sum of <a href="../sky-and-ibl/#image-based-lighting">image-based lighting</a>, the reflection of a sky or an environment map.</p>
+<h2 id="in-the-forward-pass">In the forward pass<a class="headerlink" href="#in-the-forward-pass" title="Permanent link">&para;</a></h2>
+<p>The forward pass builds the surface (<code>makeBsdfSurface</code>), reads the tables (<code>sampleBsdfLookups</code>) and computes the energy (<code>bsdfEnergy</code>) once per pixel. For each light (the sun and the lights of the pixel's cluster) it then evaluates <code>evaluateBsdf(surface, energy, N, V, L)</code> and multiplies by the light's illuminance and <code>NoL</code>. In a world with a
+<a href="../sky-and-ibl/"><code>SkyEnvironment</code></a> the light from every other direction comes from the sky (<code>bsdfImageBased</code>). Without one it is the two-colour hemisphere (<code>RenderScene.AmbientSky</code> and <code>AmbientGround</code>: radiances in cd/m², see <a href="../tone-mapping/">Exposure and tone mapping</a>); <code>bsdfAmbient</code> adds:</p>
+<ul>
+<li>the <strong>diffuse</strong> part: the ambient color around the normal times <code>diffuseColor * diffuseWeight</code> and the occlusion map (the occlusion, <code>1 + strength · (texture - 1)</code>, is kept between 0 and 1: a file with a strength above 1 would otherwise make it negative);</li>
+<li>the <strong>specular</strong> part: the ambient color toward which the surface mostly reflects (the mirror direction for a smooth surface, bending toward the normal as the roughness grows: the "dominant
+  direction" of Lagarde and de Rousiers in <em>Moving Frostbite to Physically Based Rendering</em>, 2014) times <code>specularAlbedo</code>, with a <strong>specular occlusion</strong> that hides less than the occlusion map does on a
+  smooth surface seen head on (same paper; its formula takes the GGX <code>alpha</code>, as the paper's does).</li>
+</ul>
+<p>The ambient term also differs from the paper's image-based listing in how the multiple-scattered part is lit: the paper multiplies the multiple-scattered part (<code>FmsEms</code>) by the <em>irradiance</em>
+(diffuse-like light), here all of <code>specularAlbedo</code>, <code>FssEss + FmsEms</code>, is multiplied by the radiance toward the dominant direction. With the two-colour hemisphere (a gradient) and a rough metal the two are nearly
+the same. Under a sky the environment is not a gradient, and <code>bsdfImageBased</code> lights the multiple-scattered part with the irradiance, as the paper does.</p>
+<p>In a <strong>white furnace</strong> (uniform white ambient light, nothing else) the ambient term is exactly the surface's albedo, which is how the tests look at the energy: no surface reflects more than 1, a white
+dielectric reflects 1 (to 0.2 percent), a white metal 1 with the compensation (the tests enforce 1 percent over roughness 0.05 to 1 and NoV 0.05 to 1; the worst measured is 0.67 percent) and <code>0.31</code> to <code>0.99</code>
+without it. No albedo is above 1.015 anywhere in that set.</p>
+<h3 id="what-changed-in-the-image">What changed in the image<a class="headerlink" href="#what-changed-in-the-image" title="Permanent link">&para;</a></h3>
+<p>Before the BSDF module the ambient term was <code>ambient * (diffuseColor + f0 * 0.5)</code>: a rough metal reflected half of its <code>f0</code> and a smooth dielectric gained energy (a white dielectric came to 1.02
+in a white environment). Now:</p>
+<ul>
+<li>a rough metal is brighter under ambient light and under lights (the compensation), and glossy dielectrics reflect the sky at grazing angles (the Fresnel in <code>FssEss</code>);</li>
+<li>the diffuse lobe's weight changed from <code>1 - F(VoH)</code> (the Fresnel at the half vector, per light) to <code>1 - specularAlbedo(NoV)</code> (what the specular lobes reflect of the whole hemisphere, seen from the
+  viewer). They are close head on for a smooth dielectric but not for a rough one: at roughness 1 and <code>NoV = 1</code> the diffuse lobe is 2.8 percent brighter than before (0.987 against 0.96), and at a grazing view
+  (<code>NoV</code> 0.05, roughness 0.3) the weight is about 0.61 where it was 0.96, so the diffuse color of a dielectric seen at a grazing angle is <strong>darker</strong> than before.</li>
+</ul>
+<p>The golden image of the tests (<code>Golden/forward_plus.png</code>) was regenerated for that. The mean difference to the earlier image is 0.6 of 255 and the worst channel 37; 330 pixels differ by more than 8,
+about 280 of them brighter (the gold box, and the grazing surfaces' reflection of the sky) and about 50 darker. The worst pixel is a <strong>darker</strong> one: the blue box's face seen at a grazing angle went from
+(39, 99, 210) to (46, 87, 173), because of the new diffuse weight and not because of the sky.</p>
+<h2 id="where-the-code-is">Where the code is<a class="headerlink" href="#where-the-code-is" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The BSDF: GGX, Fresnel, importance sampling, energy, evaluation, ambient</td>
+<td><code>Source/Weft.Rendering/Shaders/bsdf.slang</code> (no resources: plain numbers in and out, so it serves a path tracer too)</td>
+</tr>
+<tr>
+<td>The DFG table generation</td>
+<td><code>Shaders/dfg.slang</code>, <code>DfgLut.cs</code></td>
+</tr>
+<tr>
+<td>The table lookups</td>
+<td><code>sampleDfg</code> and <code>sampleBsdfLookups</code> in <code>Shaders/common.slang</code></td>
+</tr>
+<tr>
+<td>The forward pass</td>
+<td><code>Shaders/forward.slang</code></td>
+</tr>
+<tr>
+<td>The CPU twin</td>
+<td><code>BsdfMath.cs</code> (the layers too)</td>
+</tr>
+<tr>
+<td>The material the shader reads</td>
+<td><code>Material</code> in <code>common.slang</code>, <code>GpuMaterial</code> in <code>GpuStructs.cs</code>, <code>GpuModel.MakeMaterial</code>; the loader <code>GltfLoader.cs</code>, <code>MaterialData</code> in <code>ModelData.cs</code>, the file <code>Models/WmdlFile.cs</code></td>
+</tr>
+<tr>
+<td>Tests</td>
+<td><code>Tests/Weft.Rendering.Tests/BsdfTests.cs</code> (maths, the table), <code>BsdfShaderTests.cs</code> (the shader functions, the furnace and the energy on the GPU), <code>BsdfReference.cs</code> (the independent second implementation), <code>BsdfForwardTests.cs</code> (the renderer against the twin: furnace, occlusion, the sun), and for the layers <code>BsdfLayerTests.cs</code> (the twin: the sheen table against a quadrature, the specular and ior formulas, anisotropic GGX against its independent forms, the energy of every layer in a furnace and under lights), <code>BsdfLayerShaderTests.cs</code> (the shader against the twin on 300 random surfaces, the sheen channel of the table, the layout of the material), <code>BsdfLayerForwardTests.cs</code> (one sphere for each extension, with its textures, rendered and compared with the twin; a plain material and one with every layer at its default draw the same bytes), and in <code>Tests/Weft.Content.Tests</code> <code>GltfMaterialExtensionTests.cs</code> and <code>WmdlFileTests.cs</code></td>
+</tr>
+</tbody>
+</table>
+<p>The shaders compile to Metal shading language like the others (<code>MetalShaderTests</code> compiles every engine shader), though the Metal output has not been run on a GPU. The DFG table is an RGBA16F storage
+image, which Metal can write on every GPU the engine supports (read-write textures of that format need tier 2, which Apple's GPUs from the A14 and M1 have).</p>
+<h2 id="the-gltf-layers">The glTF layers<a class="headerlink" href="#the-gltf-layers" title="Permanent link">&para;</a></h2>
+<p>A material may have, besides the metallic-roughness base, the layers of five glTF extensions. They are in the BSDF (<code>bsdf.slang</code>), in the CPU twin, in <code>ModelData</code>'s <code>MaterialData</code>, in the <code>.wmdl</code> (format version 3, <a href="../../content/formats/#wmdl-model">wmdl</a>)
+and in the shader's <code>Material</code>. A layer that is off (a weight of 0, a colour of black, the default values) costs nothing: the material's flags (<code>FLAG_CLEARCOAT</code>, <code>FLAG_SHEEN</code>, <code>FLAG_ANISOTROPY</code>, <code>FLAG_SPECULAR</code>) tell the shader to skip it and to leave
+its textures unread, and a material without layers is shaded exactly as it was (the golden image of the forward pass did not change, and a test draws a material with every layer at its default and a plain one and compares the bytes).
+<code>transmission</code> and <code>volume</code> are not read yet (the loader ignores them with a note in the log), nor are <code>iridescence</code> and the others.</p>
+<p>Textures of the layers are read as the extensions say, and as a glTF file may share one image between several of them (a different channel of it for each): the clearcoat's weight is the red of its texture and its roughness the green of
+its own, the sheen's colour the RGB of an sRGB texture and its roughness the alpha of another, the specular's weight the alpha and its colour the RGB (sRGB), and the anisotropy's direction the red and green of a linear texture with its strength in the blue. Each
+texture has its own <code>KHR_texture_transform</code>, in the material's table of transforms.</p>
+<h3 id="order-of-the-layers-and-their-energy">Order of the layers and their energy<a class="headerlink" href="#order-of-the-layers-and-their-energy" title="Permanent link">&para;</a></h3>
+<p>From the top: the <strong>clearcoat</strong>, then the <strong>sheen</strong>, then the <strong>base</strong> (the diffuse lobe and the specular lobe, with the specular colour, the index of refraction and the anisotropy). This is the order of the glTF extensions' specifications
+(<em>KHR_materials_clearcoat</em>, <em>KHR_materials_sheen</em>). Each layer <strong>dims what is under it by what it reflects of a white environment</strong>, so that the sum cannot exceed 1 (the clearcoat and the specular colour keep that exactly; the sheen's lobe is not normalised and the anisotropic lobe's compensation is an estimate, both
+described below):</p>
+<div class="highlight"><pre><span></span><code>f = (f_base * sheenScale + f_sheen) * (1 - coatAlbedo) + f_coat
+</code></pre></div>
+<p>where <code>coatAlbedo</code> is the clearcoat lobe's directional albedo times its weight, and <code>sheenScale = 1 - max(sheenColor) * E_sheen</code>, with <code>E_sheen</code> the sheen lobe's albedo (kept at 1 or less).</p>
+<p><strong>A deliberate deviation from the clearcoat specification, with its numbers.</strong> <em>KHR_materials_clearcoat</em> dims what is under the coat by <code>1 - clearcoat * F(NoVc)</code>, the Fresnel term alone. Here the dimming is <code>1 - coatAlbedo</code>, the albedo of the coat's lobe
+(<code>f0 * A + B</code> from the DFG table at the coat's roughness, with the same multiple-scattering compensation as the base), which is what actually leaves the layer below, so that <code>base * (1 - coatAlbedo) + coat &lt;= 1</code> for every coat. For a smooth coat the
+two are the same to three decimals (a coat of roughness 0.05: 0.040, 0.070, 0.355 and 0.783 at <code>NoV</code> 1, 0.5, 0.2 and 0.05); a rough coat reflects less than its Fresnel term says (it spreads the light over the sphere and loses part of it to its own masking), so the base under it keeps more:</p>
+<table>
+<thead>
+<tr>
+<th>coat roughness</th>
+<th><code>NoV</code></th>
+<th>the specification's dimming <code>F(NoV)</code></th>
+<th>here, the coat's albedo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.05</td>
+<td>any</td>
+<td>0.040 / 0.070 / 0.355 / 0.783</td>
+<td>the same to 3 decimals</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>0.2</td>
+<td>0.355</td>
+<td>0.255</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>0.05</td>
+<td>0.783</td>
+<td>0.393</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>0.05</td>
+<td>0.783</td>
+<td>0.066</td>
+</tr>
+</tbody>
+</table>
+<p>At roughness 1 and <code>NoV</code> 0.05 the base under a rough coat is <code>(1 - 0.066) / (1 - 0.783)</code> = 4.3 times brighter at the silhouette than in the Khronos sample viewer, and a coat of roughness 0.3 is 2.8 times brighter there. A comparison with a render of
+<em>ClearCoatTest</em>-like models will differ at the silhouettes of rough coats and nowhere else; this is the choice to keep (it is what makes the layer conserve energy), and not one to put back to the Fresnel term.
+<strong>The emission is under the coat too</strong>: <code>emissive * (1 - coatAlbedo)</code>, the same dimming (the specification's is <code>1 - clearcoat * F(NoVc)</code>, the same difference as above).
+The light passes through the clearcoat's interface twice and bends there, which changes the angle at which it meets the layer below; like the specifications, the BSDF ignores that.</p>
+<p>The coat's highlight uses the cosine of the light with the <strong>coat's</strong> normal (<code>NoLc</code>), not the base's: where a bump-mapped base faces away from a light that the coat's smooth normal faces, the coat's highlight is still there (<code>bsdfLit</code> multiplies each lobe by its own cosine).</p>
+<p>In a white furnace the ambient light of a surface is the sum above with each lobe's albedo; with the lights the integral of the BSDF over the hemisphere is the same quantity. The tests check both for every layer, alone and together (below).</p>
+<h3 id="khr_materials_clearcoat">KHR_materials_clearcoat<a class="headerlink" href="#khr_materials_clearcoat" title="Permanent link">&para;</a></h3>
+<p>A second, clear, dielectric layer (index 1.5, so <code>f0 = 0.04</code>) over everything else, with its own roughness: a GGX lobe like the base's, <code>weight * F(VoH) * D * V</code>, with <code>F</code> Schlick's from 0.04 to 1 and the same <code>D</code> and <code>V</code>
+as the base (above), at the clearcoat's roughness (<code>clearcoatRoughnessFactor</code> times the green of its texture; the renderer keeps it at 0.045 or more) and weight (<code>clearcoatFactor</code> times the red of its texture).
+<strong>Its normal</strong> is the interpolated <em>geometric</em> normal of the mesh, not the base layer's normal map: glTF says the clearcoat has its own bumps or none, so a car's clearcoat stays smooth over a bump-mapped paint. With a
+<code>clearcoatNormalTexture</code> (tangent space, scaled like the base's normal map by its <code>scale</code>) the clearcoat has the bumps of that map. The clearcoat's lobe uses cosines taken with its own normal (<code>NoVc</code>, <code>NoLc</code>, <code>NoHc</code>,
+and <code>BsdfLookups.coatDfg</code>, read at <code>NoVc</code>); in the ambient light the reflection toward its dominant direction and its specular occlusion use that normal and roughness too.</p>
+<h3 id="khr_materials_sheen">KHR_materials_sheen<a class="headerlink" href="#khr_materials_sheen" title="Permanent link">&para;</a></h3>
+<p>A layer of fibres (cloth, velvet) that reflects most at grazing angles. Its lobe is <code>sheenColor * D_Charlie * V_Neubelt</code>, with Charlie's distribution of Estevez and Kulla (<em>Production Friendly Microfacet Sheen BRDF</em>, 2017),
+<code>D = (2 + 1 / alpha) sin(theta_H)^(1 / alpha) / (2 pi)</code> with <code>alpha = sheenRoughness^2</code> (the roughness is kept at 0.07 or more: the power is <code>1 / alpha</code>), and the visibility of Neubelt and Pettineo (<em>Crafting a Next-Gen Material Pipeline for
+The Order: 1886</em>, 2013), <code>V = 1 / (4 (NoL + NoV - NoL NoV))</code>, kept at 1 or less as the extension does. <code>sheenColorFactor</code> is multiplied by the RGB of its texture (sRGB) and <code>sheenRoughnessFactor</code> by the alpha of its own.</p>
+<p><strong>Albedo scaling.</strong> The sheen lobe reflects light, so the base under it must lose it: <code>sheenScale = 1 - max(sheenColor) * E(NoV, sheenRoughness)</code>, with <code>E</code> the albedo of <code>D * V * NoL</code> over the hemisphere, which is
+<code>bsdfIntegrateSheen</code>. The extension takes the smaller of the scalings at the view angle and at the light's angle for each light; <code>evaluateBsdf</code> does too, with <code>E</code> at the light read from the
+table by the forward pass (<code>BsdfAngles.sheenAlbedoL</code>), <strong>each kept at 1 or less</strong> (the view's and the light's alike). A caller that does not fill it (a test, a path tracer that does not need it) gets the scaling at the view angle alone.</p>
+<p><strong>The table.</strong> <code>E</code> depends on <code>NoV</code> and the sheen's roughness only, the two axes of the DFG table, so it is the <strong>third channel of the same texture</strong> (<code>dfg.slang</code> writes it in blue, from <code>bsdfIntegrateSheen</code>; no second texture, binding or generation
+pass was needed). Charlie's distribution cannot be sampled by its normals, so the integration uses the same Hammersley points as the DFG's, over the hemisphere of light directions uniformly in the cosine of their angle with the normal (2048 points). A texel <code>(x, y)</code>
+holds the albedo at <code>NoV = x / 127</code> and sheen roughness <code>y / 127</code> (clamped to 0.07 at least), and a lookup is read exactly as the DFG's (<code>sampleDfgSheen</code>). <code>BsdfMath.IntegrateSheen</code> is the twin in double precision and
+<code>BsdfReference.SheenAlbedo</code> a plain quadrature over the light directions that shares nothing with either: the table agrees with the quadrature to 0.01 (plus 3 percent), and the GPU's channel with the twin's to 0.004 at the worst texel.
+Charlie's lobe is <strong>not normalised</strong>: smooth fibres seen at a grazing angle reflect more than arrives. The table holds up to 1.92 (at <code>NoV</code> 0.001 and roughness 0.07); at <code>NoV</code> 0.05 it is 1.06 at roughness 0.07, 1.19 at 0.1, 1.17 at 0.15 and about 1.05 from 0.3 up.
+The lobe is <strong>used as it is, as in the Khronos sample viewer</strong>: it is not rescaled where its albedo is above 1 (a rescale would halve the rim of a smooth sheen at the silhouette), and it is not reciprocal-corrected. The departure that remains from the specification is in the
+dimming: <code>1 - max(sheenColor) * E</code> would be below 1 - max(sheenColor) (negative for a white sheen) where <code>E</code> is above 1, so <code>E</code> is kept at 1 for it, and the dimming stays between 0 and 1. A white sheen on a white base seen at a grazing angle can therefore reflect up to 1.2 of what arrives
+(the sheen alone: its colour times <code>E</code>); the ambient light is exact (<code>sheenColor * min(E, 1)</code>).</p>
+<p>In the ambient light the sheen layer reflects the diffuse (cosine-convolved) radiance, <code>sheenColor * E</code>, as its lobe is a diffuse-like one.</p>
+<h3 id="khr_materials_specular-and-khr_materials_ior">KHR_materials_specular and KHR_materials_ior<a class="headerlink" href="#khr_materials_specular-and-khr_materials_ior" title="Permanent link">&para;</a></h3>
+<p>The dielectric's reflectance at normal incidence comes from the index of refraction, <code>f0 = ((ior - 1) / (ior + 1))^2</code> (0.04 for the default 1.5), tinted by <code>specularColorFactor</code> times the RGB of its texture (sRGB; the product is kept at 1 or less),
+and scaled by <code>specularFactor</code> times the alpha of its texture, which is also the reflectance at grazing angles <code>f90</code> (1 for a metal, the weight for a dielectric, the mix of the two for a material in between):</p>
+<div class="highlight"><pre><span></span><code>f0  = mix(min(f0_ior * specularColor, 1) * specular, baseColor, metallic)
+f90 = mix(specular, 1, metallic)
+</code></pre></div>
+<p>This is how the glTF sample implementation and the extensions' text define it; <code>BsdfSurface</code> has carried <code>f90</code> since the BSDF was made, and the energy (<code>f0 * A + f90 * B</code>, <code>Favg</code>) already used it. With <code>ior = 1.5</code>, a white specular colour and a weight of 1 the surface is the plain one (a test), and
+the shader does not even take this path (<code>FLAG_SPECULAR</code> is off). The diffuse lobe is dimmed by the <strong>largest channel</strong> of what the specular reflects of a white environment (<code>BsdfSurface.dimByMax</code>, as the extension says: <code>1 - max3(F)</code>), the same for all three channels, so that a saturated specular colour does not shift the diffuse's hue
+(with <code>f0 = (0.5, 0, 0)</code> the red, green and blue diffuse are dimmed together; a per-channel dimming would turn a red-and-green diffuse yellow-green). A material without the extension keeps the per-channel dimming of the energy model.
+The loader keeps <code>specularFactor</code> in 0 to 1, <code>ior</code> at 1 to 1000 and <code>specularColorFactor</code> from 0 (it may be above 1: the product is capped). <strong>An <code>ior</code> of exactly 0 is allowed</strong>: <em>KHR_materials_ior</em> gives it a special meaning (the specular-glossiness compatibility mode: the effective index is infinite and the Fresnel term is 1), which the formula gives as it is, <code>((0 - 1) / (0 + 1))^2 = 1</code>, so <code>f0 = min(specularColor, 1) * specular</code>
+and a converted specular-glossiness asset keeps its specular colour; a value between 0 and 1 (or below 0) is not an index of refraction and is kept at 1 with a warning.</p>
+<h3 id="khr_materials_anisotropy">KHR_materials_anisotropy<a class="headerlink" href="#khr_materials_anisotropy" title="Permanent link">&para;</a></h3>
+<p>The specular lobe is stretched along a direction in the tangent plane, as brushed metal or hair is. The direction is <code>(cos rotation, sin rotation)</code> in the mesh's tangent frame, or the red and green of <code>anisotropyTexture</code> (as a vector, rotated by the rotation) with its
+blue multiplying <code>anisotropyStrength</code>. The frame is made perpendicular to the (normal-mapped) normal: <code>T = normalize(T' - N (N . T'))</code>, <code>B = N x T</code> (<code>bsdfSetAnisotropy</code>), which is why such a material needs the mesh's tangents (the loader generates them where the file has none).</p>
+<p>The roughness along the tangent grows toward 1 with the square of the strength: <code>alpha_T = mix(alpha, 1, strength^2)</code> and <code>alpha_B = alpha</code>. The lobe is Burley's anisotropic GGX (<em>Physically-Based Shading at Disney</em>, 2012),</p>
+<div class="highlight"><pre><span></span><code>D = 1 / (pi alpha_T alpha_B ((ToH / alpha_T)^2 + (BoH / alpha_B)^2 + NoH^2)^2)
+</code></pre></div>
+<p>with the height-correlated Smith visibility of Heitz (<em>Understanding the Masking-Shadowing Function in Microfacet-Based BRDFs</em>, 2014) in its anisotropic form: where the isotropic one has <code>alpha^2 (1 - NoX^2)</code> under the root, this has
+<code>alpha_T^2 ToX^2 + alpha_B^2 BoX^2</code>: <code>V = 0.5 / (NoL sqrt(NoV^2 + a_v) + NoV sqrt(NoL^2 + a_l))</code> with <code>a_x = alpha_T^2 ToX^2 + alpha_B^2 BoX^2</code> (<code>BsdfAngles</code> carries <code>ToV</code> to <code>BoH</code>, which were there for this). The tests check that <code>D</code> integrates to 1,
+reduces to the isotropic one for equal alphas and agrees with the tangent form of the distribution and with Smith's Lambda written independently (<code>BsdfReference</code>).</p>
+<p><strong>The anisotropy texture is data</strong>: its red and green are a direction and its blue a strength, so it is read as linear (never sRGB: the loader asks for the linear format and a test checks it), and the importer encodes it like a normal map, which keeps directions accurate. An image shared with another use is one texture for both.</p>
+<p><strong>Energy: an estimate, and what it costs.</strong> The DFG table is made for isotropic lobes. An anisotropic one reads it at the roughness whose <code>alpha</code> is the <strong>root mean square of the two</strong> (<code>bsdfLookupRoughness</code>) and gets its compensation scale from that. The albedo of a stretched lobe depends on the azimuth of the view around
+the tangent frame, which a table of isotropic lobes cannot follow (a strength of 1 at roughness 0.2 reflects 0.79 seen along the tangent at <code>NoV</code> 0.2 and 0.53 along the bitangent), so the estimate is too low for some views and too high for others, and <strong>the lights do not see the furnace's 1</strong>. A white anisotropic metal reflects of a white
+environment, under lights (the lobe's albedo integrated over the half vector independently of the engine, times the scale), between <strong>0.59 and 1.12</strong> over roughness 0.045 to 0.5, strength 0.3 to 1, <code>NoV</code> 0.05 to 1 and every azimuth of the view: up to 12 percent more than arrives at the views where the
+estimate is low (a strength of 1 seen along the tangent at <code>NoV</code> 0.5, or a weak anisotropy at roughness 0.045 seen along the bitangent at a grazing angle) and down to 0.59 where it is high (a strength of 1 at roughness 0.2 seen along the bitangent at a grazing angle). The estimate of the single-scattering albedo itself is off by up to 0.36 there; the compensation's scale
+turns that into the gains above. The <strong>ambient</strong> term uses the table's own value and is exactly the furnace (1 for a white metal), so under ambient and direct light the same surface disagrees by that much. Of the means of the two alphas that were tried
+the root mean square has the smallest error in the albedo that results (the arithmetic and geometric means gain up to 12 and 5 percent and lose more). <strong>A table that knows the view's azimuth</strong> (a third axis, for the angle between the view and the tangent, and the strength) is the fix, and the future one.
+The tests (<code>AnAnisotropicWhiteMetalUnderLightsReflectsBetweenTheBoundsOfTheRmsEstimateAtEveryViewAzimuth</code>) pin the bounds 0.55 to 1.13 on that grid. The ambient light of an anisotropic surface is the isotropic one (the
+reflection vector is not bent toward the tangent frame, as the extension suggests for image-based lighting), since the ambient light here is a two-colour hemisphere.</p>
+<h3 id="texture-coordinates-and-tangents">Texture coordinates and tangents<a class="headerlink" href="#texture-coordinates-and-tangents" title="Permanent link">&para;</a></h3>
+<p>A texture of a material says which set of texture coordinates it reads (glTF's <code>texCoord</code>, and the one of <code>KHR_texture_transform</code> that overrides it): the vertex has two, <code>TEXCOORD_0</code> and <code>TEXCOORD_1</code> (56 bytes, <a href="../../content/formats/#wmdl-model">wmdl</a>). The forward pass and the depth prepass
+of alpha-masked materials read the second set for the textures whose bit is set in the material's mask (<code>Material::textures1.z</code>: bit <code>SLOT_*</code>), and then apply the texture's transform to it. An ambient occlusion map with <code>texCoord</code> 1, the usual case, is honoured; a model that has no
+<code>TEXCOORD_1</code> gives its materials the first set in its place. A <code>texCoord</code> above 1 is read as 0, with a warning at load. The mesh's tangents, which the normal maps and the anisotropic lobe use, are MikkTSpace (<a href="../../content/content/#tangents">Content</a>) with the handedness glTF says.</p>
+<p><strong>Back faces.</strong> Seen from behind (a double-sided material), the shading frame is the front's turned over: the normal, the tangent <strong>and</strong> the bitangent are negated (as in the Khronos sample viewer), so the base normal map, the clearcoat's normal map and the direction of the anisotropy are not mirrored: a brush at 40 degrees to the
+tangent is at 40 degrees from behind too. (Before, only the normal was negated, which mirrored them.) A test renders the back of an anisotropic wall and of a normal-mapped, clearcoated one against the twin.
+<strong>Mirrored instances</strong> (a negative determinant in the node's matrix) are a known limitation: the tangent's <code>w</code> is not multiplied by the sign of the determinant, so a mirrored model's bitangent is mirrored. The importer flattens the glTF hierarchy into one matrix per mesh, so it happens for a model with a negative scale on a node; the fix is the sign of the
+determinant in the instance's data (and the winding of the faces, which a mirrored instance reverses) and is left for the step that touches the instances.
+<strong>Degenerate tangents</strong>: a tangent that is zero (a mesh whose tangents are missing) or lies along the normal (a normal-mapped normal in the tangent plane) is replaced by any perpendicular vector (<code>orthogonalTangent</code>), so that nothing is NaN; and the final color is made finite (a NaN is dark) before the 65,504 clamp.</p>
+<h3 id="in-the-forward-pass_1">In the forward pass<a class="headerlink" href="#in-the-forward-pass_1" title="Permanent link">&para;</a></h3>
+<p><code>forward.slang</code> builds the surface from the material in this order: the base, then the specular override, the anisotropy (the frame), the clearcoat (and its normal), the sheen. It calls <code>sampleBsdfLookups</code> with both <code>NoV</code> and the clearcoat's (<code>NoVc</code>),
+and for each light fills <code>BsdfAngles</code> with the coat's cosines and the sheen's albedo at <code>NoL</code>; the light's contribution is <code>bsdfLit</code>, each lobe with the cosine of its own normal. The emission is multiplied by <code>1 - coatAlbedo</code>. Only the layers a material has are evaluated: a plain material pays for two extra tests.</p>
+<h3 id="what-is-not-done">What is not done<a class="headerlink" href="#what-is-not-done" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Transmission and volume</strong> (screen-space refraction) are the next step; <strong>iridescence</strong> and <strong>KHR_materials_dispersion</strong> after that. A file that uses them is shown without them and the log says so once.</li>
+<li><strong>Under image-based lighting</strong> the clearcoat reflects the environment at its own roughness, and the sheen is lit by the irradiance rather than by a prefiltering of its own; the clearcoat's own multiple scattering stays with its reflection.</li>
+<li>The BSDF is checked on a <strong>software rasterizer</strong> (Mesa's lavapipe); the Metal build of the shaders compiles (<code>MetalShaderTests</code> compiles every engine shader) but has not been run on a GPU, and no discrete GPU has been used for these layers.</li>
+</ul>
+<h2 id="adding-another-layer">Adding another layer<a class="headerlink" href="#adding-another-layer" title="Permanent link">&para;</a></h2>
+<p><code>bsdf.slang</code> is written so that a layer can be added without changing its callers (the forward pass, a path tracer):</p>
+<ul>
+<li><code>BsdfSurface</code> holds the parameters of every lobe; a layer adds members and a setter (<code>bsdfSetClearcoat</code>, <code>bsdfSetSheen</code>, <code>bsdfSetAnisotropy</code> are the examples).</li>
+<li><code>BsdfLookups</code> is what <code>bsdfEnergy</code> takes instead of a single table value: the base lobe's DFG, the clearcoat's (at its own roughness and angle) and the sheen's albedo, filled by the one helper <code>sampleBsdfLookups</code> in <code>common.slang</code>. A layer that needs a table adds a member and a line there.</li>
+<li><code>BsdfEnergy</code> is what the lobes reflect of a white environment, so that a layer can dim the ones under it; <code>BsdfValue</code> has one member per lobe, and <code>evaluateBsdf</code> the order of the layers.</li>
+</ul>
+<p>Importance sampling is of the distribution of normals (<code>bsdfImportanceSampleGgx</code>), which is what the DFG table needs; a path tracer wants sampling of the visible normals and a function that picks a lobe, which are additions. The diffuse weight depends on <code>NoV</code> only, so
+the BSDF is not reciprocal, which a unidirectional path tracer does not mind.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../rendering/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Rendering">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Rendering
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../sky-and-ibl/" class="md-footer__link md-footer__link--next" aria-label="Next: Sky and image-based lighting">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Sky and image-based lighting
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Weft Engine 0.2.0-alpha
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "toc.follow", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>
