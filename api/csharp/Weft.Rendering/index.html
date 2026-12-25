@@ -1,0 +1,6126 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A free, open-source C# 3D engine made for crunching numbers.">
+      
+      
+      
+        <link rel="canonical" href="https://weftengine.github.io/docs/api/csharp/Weft.Rendering/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/brand/variants/weft-mark-C.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Namespace Weft.Rendering - Weft Engine</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#namespace-weftrendering" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Weft Engine" class="md-header__button md-logo" aria-label="Weft Engine" data-md-component="logo">
+      
+  <img src="../../../assets/brand/weft-mark-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Weft Engine
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Namespace Weft.Rendering
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/weftengine/weft" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    weftengine/weft
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../about/introduction/" class="md-tabs__link">
+          
+  
+  
+  About
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../getting-started/" class="md-tabs__link">
+          
+  
+  
+  Getting started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../manual/" class="md-tabs__link">
+          
+  
+  
+  Manual
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../engine/" class="md-tabs__link">
+          
+  
+  
+  Engine development
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  API reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Weft Engine" class="md-nav__button md-logo" aria-label="Weft Engine" data-md-component="logo">
+      
+  <img src="../../../assets/brand/weft-mark-dark.svg" alt="logo">
+
+    </a>
+    Weft Engine
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/weftengine/weft" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    weftengine/weft
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    About
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/download/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/building/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/first-game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Samples
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Samples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/samples/viewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/samples/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/samples/mods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/samples/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Manual
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editor
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Editor
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/editor/viewport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/editor/hierarchy-and-inspector/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hierarchy and Inspector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/editor/assets-panel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assets panel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/editor/graphs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Materials and graphs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/editor/play-and-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Play, diagnostics, and project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/editor/appearance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appearance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenes and prefabs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scenes and prefabs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/scenes/scenes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/scenes/prefabs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prefabs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assets and import
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Assets and import
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/assets/paths-and-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paths and file names
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/assets/import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset import
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/assets/assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/assets/formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/assets/defs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Definitions and schemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/assets/localization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Localization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/assets/saves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Save games
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting (Luau)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scripting (Luau)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/scripting/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/scripting/behaviours/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behaviours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/scripting/math/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vectors, rotations and positions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/scripting/tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks and game time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/scripting/tweens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tweens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/scripting/debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debugging scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running and debugging
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Running and debugging
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/running/runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running a game and testing scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/running/hot-reload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hot reload
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/running/devtools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dev tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/running/crashes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logs and crash reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graphics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Graphics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graphics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/models-lights-cameras/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Models, lights and cameras
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/materials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Materials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/custom-material-shaders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom material shaders
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/particle-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particle effects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/shadows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shadows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/ray-traced-shadows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ray-traced shadows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/ray-traced-reflections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ray-traced reflections and AO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/global-illumination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Global illumination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/path-tracer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Path tracer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/sky-and-ibl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sky and image-based lighting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/tone-mapping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exposure and tone mapping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/post-processing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/debug-drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debug drawing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/texture-streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Texture streaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/model-streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model streaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Physics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/physics/physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/physics/rigidbody-and-colliders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rigidbodies and colliders
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/physics/joints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Joints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/physics/ragdolls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ragdolls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/physics/vehicles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicles and hitches
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_9" id="__nav_4_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terrain
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Terrain
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/terrain/terrain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terrain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/navigation/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_11" id="__nav_4_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audio
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Audio
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/audio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/audio/sound-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sound events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_15" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_15" id="__nav_4_15_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking and Steam
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_15">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking and Steam
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/network/network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/network/replication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/network/steam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Steam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_16" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_16" id="__nav_4_16_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packages and mods
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_16_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_16">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Packages and mods
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/packages/packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packages and mods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/packages/game-manifest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game manifest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/packages/packs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_17" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_17" id="__nav_4_17_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exporting a game
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_17">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exporting a game
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exporting a game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/export/made-with-weft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Made with Weft
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engine development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Engine development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engine development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/core/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/core/interop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/core/math/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Math and the world
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/core/reflection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/core/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/core/profiling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profiling and SIMD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/core/tracy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profiling with Tracy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/core/versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native code
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Native code
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/native/bindings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native bindings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/native/native-libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/audio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/network-replication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replication on the wire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/terrain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terrain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/content/loading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content loading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/content/import-pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Import pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/content/binary-formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Binary formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_13" id="__nav_5_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graphics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Graphics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/graphics/graphics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graphics API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/graphics/rendering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rendering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/graphics/texture-streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Texture streaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/graphics/model-streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model streaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/graphics/ray-tracing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ray tracing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/graphics/gi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Global illumination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/graphics/cluster-lod/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster levels of detail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/graphics/particles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/graphics/path-tracer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Path tracer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/graphics/bsdf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BSDF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/graphics/metal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/devtools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dev tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/scripting/debugger/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Luau debugger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_16" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_16" id="__nav_5_16_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using the engine from C#
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_16_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_16">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Using the engine from C#
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/hosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/hosting/runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weft.Host and the session
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/hosting/scenes-and-prefabs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenes and prefabs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/hosting/physics-components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/hosting/assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The asset database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/hosting/scheduler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks and tweens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/hosting/behaviours/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behaviours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/hosting/input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/hosting/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/hosting/diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logs and crash reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/hosting/content/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manifests, hot reload, packs and export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engine/hosting/editor-extensions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editor extensions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_17" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_17" id="__nav_5_17_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_17">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/help-wanted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help wanted
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/continuous-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Continuous integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/writing-docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing docs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/icons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editor icons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Luau
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Luau
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luau/reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luau/enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C#
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C#
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../namespaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Namespaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#namespaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Namespaces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Classes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Structs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interfaces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enums" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enums
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/weftengine/weft/edit/main/Docs/api/csharp/Weft.Rendering.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="namespace-weftrendering"><a id="Weft_Rendering"></a> Namespace Weft.Rendering<a class="headerlink" href="#namespace-weftrendering" title="Permanent link">&para;</a></h1>
+<h3 id="namespaces">Namespaces<a class="headerlink" href="#namespaces" title="Permanent link">&para;</a></h3>
+<p><a href="../Weft.Rendering.Animation/">Weft.Rendering.Animation</a></p>
+<p><a href="../Weft.Rendering.Graph/">Weft.Rendering.Graph</a></p>
+<p><a href="../Weft.Rendering.Shaders/">Weft.Rendering.Shaders</a></p>
+<h3 id="classes">Classes<a class="headerlink" href="#classes" title="Permanent link">&para;</a></h3>
+<p><a href="../Weft.Rendering.AtmosphereMath/">AtmosphereMath</a></p>
+<p>The Earth's atmosphere as the sky shaders have it (<code>atmosphere_common.slang</code>, whose CPU twin this is), after Hillaire, <i>A Scalable and Production Ready Sky and Atmosphere Rendering Technique</i>
+(2020): air that scatters by Rayleigh's law, haze that scatters forward and absorbs a little, and a layer of ozone that only absorbs. Lengths are in kilometres, altitudes above the ground.
+The renderer uses <xref href="Weft.Rendering.AtmosphereMath.SunlightAt(System.Single%2cSystem.Single)" data-throw-if-not-resolved="false"></xref> to colour the sun's light by the air it came through.</p>
+<p><a href="../Weft.Rendering.BsdfMath/">BsdfMath</a></p>
+<p>The BSDF of <code>bsdf.slang</code> on the CPU: the GGX functions, the Fresnel term, the integration of the DFG table (<xref href="Weft.Rendering.BsdfMath.IntegrateDfg(System.Double%2cSystem.Double%2cSystem.Int32)" data-throw-if-not-resolved="false"></xref>) and the energy compensation, written the same way
+so that tests compare the shader with them. See <code>Docs/manual/graphics/materials.md</code> for the maths and its references. Directions are as in the shader: away from the surface, with the
+cosines passed in.</p>
+<p><a href="../Weft.Rendering.Camera/">Camera</a></p>
+<p>A perspective camera in a right-handed world (+Y up, looking down -Z at yaw 0). The projection is reverse-Z with an infinite far plane: the
+near plane maps to depth 1 and infinity to 0, which spreads float precision evenly over the whole depth range. Normalized device y points
+down, as in Vulkan, so no viewport flip is needed; the image, and so the winding of triangles (counter-clockwise for front faces, as in glTF), is unchanged.
+The position is a <xref href="Weft.Core.Numerics.Double3" data-throw-if-not-resolved="false"></xref> (the world is double precision) and the renderer works relative to it: <xref href="Weft.Rendering.Camera.View" data-throw-if-not-resolved="false"></xref> has the camera at the
+origin, and everything else is turned into an offset from the camera before it reaches the GPU.</p>
+<p><a href="../Weft.Rendering.ClusterGrid/">ClusterGrid</a></p>
+<p>The grid lights are culled against: 16 x 9 cells over the screen and 24 slices in depth, spaced exponentially from the camera's near plane
+to <xref href="Weft.Rendering.Camera.ClusterFar" data-throw-if-not-resolved="false"></xref> so that near slices are thin. This is the CPU twin of the shaders (cluster_build and common.slang), for
+tests and tools.</p>
+<p><a href="../Weft.Rendering.DebugDrawLibrary/">DebugDrawLibrary</a></p>
+<p>Debug drawing for Luau scripts, as the global table <code>debug_draw</code>: lines and shapes that last one frame, drawn over the world. Call them every frame (from a system, or from the
+<code>devtools.on_gui</code> function) for as long as they should show. Colors are vectors of red, green and blue from 0 to 1; without one a line is white. Positions are the world's.
+With nowhere to draw (no renderer) the calls do nothing.</p>
+<p><a href="../Weft.Rendering.EffectLibrary/">EffectLibrary</a></p>
+<p>The particle effects that entities and scripts load (<xref href="Weft.Rendering.ParticleEmitter.Effect" data-throw-if-not-resolved="false"></xref> is an id from here; scripts see this as <code>effects</code>, and play effects with it). A <code>.wfx</code> document is given an id by
+path, read the first time something needs it (with the curves it names), and read again when its file or one it names changes, under the same id: <xref href="Weft.Rendering.EffectLibrary.RevisionOf(System.UInt32)" data-throw-if-not-resolved="false"></xref> then counts up, and the instances playing
+it begin again. A file that does not load is logged once and plays nothing; its old effect stays when an edit of a loaded one does not load. Everything runs on the thread that updates the session.</p>
+<p><a href="../Weft.Rendering.EnvironmentLibrary/">EnvironmentLibrary</a></p>
+<p>The environment maps a <xref href="Weft.Rendering.SkyEnvironment" data-throw-if-not-resolved="false"></xref> names (<xref href="Weft.Rendering.SkyEnvironment.Map" data-throw-if-not-resolved="false"></xref> is an id from here; scripts see this as <code>environments</code>). A map is loaded once per path, and reloaded when
+its file changes, so entities keep their id. Ids are never reused.</p>
+<p><a href="../Weft.Rendering.ExposureMath/">ExposureMath</a></p>
+<p>The photographic exposure maths of the renderer, on the CPU: the twin of <code>exposure.slang</code> and of the exposure functions in <code>common.slang</code>, which the tests compare it with.</p>
+<p>
+Scene light is photometric: the forward pass writes luminance in cd/m2 (a sun of <code>E</code> lux on a white diffuse surface gives <code>E / pi</code> cd/m2). The camera's exposure is an
+EV100, the exposure value at ISO 100: <code>EV100 = log2(N^2 / t) - log2(S / 100)</code> for an aperture f/<code>N</code>, a shutter time <code>t</code> in seconds and a sensitivity <code>S</code>. The
+forward pass multiplies its result by <xref href="Weft.Rendering.ExposureMath.Scale(System.Single)" data-throw-if-not-resolved="false"></xref>, the saturation-based exposure of a camera at that EV100, so the HDR image holds <em>exposed</em> values: 1.0 is the luminance
+that just saturates the sensor, <code>1.2 * 2^EV100</code> cd/m2, and a fp16 image cannot overflow with a bright sun.
+</p>
+
+<p><a href="../Weft.Rendering.GiFrameFlags/">GiFrameFlags</a></p>
+<p>The bits of <xref href="Weft.Rendering.GpuFrameData.GiFlagBits" data-throw-if-not-resolved="false"></xref> (<code>GI_FRAME_*</code> in <code>gi.slang</code>).</p>
+<p><a href="../Weft.Rendering.GiTraceFlags/">GiTraceFlags</a></p>
+<p>The bits of <xref href="Weft.Rendering.GpuGiTracePush.Flags" data-throw-if-not-resolved="false"></xref> (<code>GI_TRACE_*</code> in <code>gi_trace.slang</code>).</p>
+<p><a href="../Weft.Rendering.GiVolumeFlags/">GiVolumeFlags</a></p>
+<p>The bits of <xref href="Weft.Rendering.GpuGiVolume.Update" data-throw-if-not-resolved="false"></xref> <code>w</code> (<code>GI_VOLUME_*</code> in <code>gi.slang</code>).</p>
+<p><a href="../Weft.Rendering.GpuInstanceFlags/">GpuInstanceFlags</a></p>
+<p>The bits of <xref href="Weft.Rendering.GpuInstance.Flags" data-throw-if-not-resolved="false"></xref> (<code>INSTANCE_*</code> in <code>common.slang</code>). The class of the draw is in the two lowest: none set is opaque.</p>
+<p><a href="../Weft.Rendering.GpuMaterialResource/">GpuMaterialResource</a></p>
+<p>A single material on the GPU: its <xref href="Weft.Rendering.GpuMaterial" data-throw-if-not-resolved="false"></xref> storage buffer, uploaded textures, samplers, and bindless slots.
+Used to override a model's material via <xref href="Weft.Rendering.ModelRenderer.Material" data-throw-if-not-resolved="false"></xref> or <xref href="Weft.Rendering.RenderScene.MaterialOverride" data-throw-if-not-resolved="false"></xref>.</p>
+<p><a href="../Weft.Rendering.GpuModel/">GpuModel</a></p>
+<p>A <xref href="Weft.Content.ModelData" data-throw-if-not-resolved="false"></xref> on the GPU: its vertices and materials in buffers, its indices in the device's <xref href="Weft.Rendering.GeometryPool" data-throw-if-not-resolved="false"></xref>, its textures in the bindless heap. It is placed in the world any number of times (by a
+<xref href="Weft.Rendering.RenderScene" data-throw-if-not-resolved="false"></xref>, or by entities with a <xref href="Weft.Rendering.ModelRenderer" data-throw-if-not-resolved="false"></xref>); each placement costs one instance record per mesh instance, never another copy of the data.</p>
+<p><a href="../Weft.Rendering.GpuParticleJobFlags/">GpuParticleJobFlags</a></p>
+<p>The bits of <xref href="Weft.Rendering.GpuParticleJob.Range" data-throw-if-not-resolved="false"></xref>'s last word.</p>
+<p><a href="../Weft.Rendering.IblMath/">IblMath</a></p>
+<p>The CPU twin of the image-based lighting shaders (<code>ibl.slang</code>, <code>environment.slang</code>): which mip of the prefiltered environment holds which roughness, and the irradiance as nine spherical
+harmonic coefficients. <code>Docs/manual/graphics/sky-and-ibl.md</code> has the maths.</p>
+<p><a href="../Weft.Rendering.MaterialLibrary/">MaterialLibrary</a></p>
+<p>The materials that entities and scripts load (<xref href="Weft.Rendering.ModelRenderer.Material" data-throw-if-not-resolved="false"></xref> is an id from here; scripts see this as <code>materials</code>).
+A <code>.wmat</code> document is loaded once per path, resolved through its parent chain, and uploaded to the GPU on first use after <xref href="Weft.Rendering.MaterialLibrary.Attach(Weft.Rendering.SceneRenderer%2cWeft.Content.TextureCaps)" data-throw-if-not-resolved="false"></xref>.
+Reloading a parent <code>.wmat</code>, a referenced texture or the material's custom shader (a <code>.vshd</code> visual shader or a <code>.slang</code> file, and the textures its graph names) updates all affected child
+materials in place under their existing ids.</p>
+<p><a href="../Weft.Rendering.ParticleBake.MiscBits/">ParticleBake.MiscBits</a></p>
+<p>The bits of <xref href="Weft.Rendering.GpuEmitter.Misc" data-throw-if-not-resolved="false"></xref>'s third number (read by the passes of the next step of the particles; kept in the record from the start).</p>
+<p><a href="../Weft.Rendering.ModelLibrary/">ModelLibrary</a></p>
+<p>The models that entities draw (<xref href="Weft.Rendering.ModelRenderer.Model" data-throw-if-not-resolved="false"></xref> is an id from here; scripts see this as <code>models</code>). A model is loaded once per path whatever the number of entities
+that show it, and reloaded in place when its file changes, so entities keep their id. Ids are never reused.</p>
+<p><a href="../Weft.Rendering.ParticleBake.MotionBits/">ParticleBake.MotionBits</a></p>
+<p>The bits of <xref href="Weft.Rendering.GpuEmitter.Motion" data-throw-if-not-resolved="false"></xref>'s last number.</p>
+<p><a href="../Weft.Rendering.OverlayChain/">OverlayChain</a></p>
+<p>Several overlays as one, drawn in order over the finished image: the game's UI first, the dev tools on top of it.</p>
+<p><a href="../Weft.Rendering.ParticleBake/">ParticleBake</a></p>
+<p>Turns an <xref href="Weft.Content.Effects.EmitterDesc" data-throw-if-not-resolved="false"></xref> into the <xref href="Weft.Rendering.GpuEmitter" data-throw-if-not-resolved="false"></xref> the particle passes read: the numbers go into the rows, and the curves of size and speed over life and the colour gradient are sampled 64 times each
+(<xref href="Weft.Rendering.GpuEmitter.Samples" data-throw-if-not-resolved="false"></xref>), the first at the particle's birth and the last at its death. A pure function of the description, so an effect read again from its file bakes again.</p>
+<p><a href="../Weft.Rendering.ParticleSystem/">ParticleSystem</a></p>
+<p>The CPU side of the particles: for every entity with a <xref href="Weft.Rendering.ParticleEmitter" data-throw-if-not-resolved="false"></xref> and a <xref href="Weft.Ecs.WorldTransform" data-throw-if-not-resolved="false"></xref> it keeps one <i>instance</i> of the effect and, each <xref href="Weft.Rendering.ParticleSystem.Update(System.Single)" data-throw-if-not-resolved="false"></xref>, works out how many
+particles each emitter of the effect spawns, from the game time that passed, the emitter's schedule (rate, bursts, delay, duration, loop, prewarm) and how far the entity moved. It does not make or move a particle
+itself: the renderer does that on the GPU, from the <xref href="Weft.Rendering.ParticleStep" data-throw-if-not-resolved="false"></xref> that <xref href="Weft.Rendering.ParticleSystem.TakeSteps(System.Collections.Generic.List%7bWeft.Rendering.ParticleStep%7d%2cSystem.Collections.Generic.List%7bSystem.Int32%7d)" data-throw-if-not-resolved="false"></xref> hands it. What an instance is, and when it is done, is described in <code>Docs/engine/graphics/particles.md</code>.
+The session owns the system and updates it with the game's (scaled) time after the world; everything runs on that thread. Scripts reach it through <xref href="Weft.Rendering.EffectLibrary" data-throw-if-not-resolved="false"></xref> (<code>effects</code>).</p>
+<p><a href="../Weft.Rendering.PathTraceFlags/">PathTraceFlags</a></p>
+<p>The bits of <xref href="Weft.Rendering.GpuPathTracePush.Flags" data-throw-if-not-resolved="false"></xref> (<code>PT_*</code> in <code>pathtrace.slang</code>).</p>
+<p><a href="../Weft.Rendering.PostProcessMath/">PostProcessMath</a></p>
+<p>CPU math shared with the post-processing shaders (GTAO, TAA jitter/color space, and bloom mip chains).</p>
+<p><a href="../Weft.Rendering.RayReflectionFlags/">RayReflectionFlags</a></p>
+<p>The bits of <xref href="Weft.Rendering.GpuFrameData.RayReflections" data-throw-if-not-resolved="false"></xref> <code>z</code> (<code>RT_REFLECT_*</code> in <code>rt_reflections.slang</code>).</p>
+<p><a href="../Weft.Rendering.RayShadowFlags/">RayShadowFlags</a></p>
+<p>The bits of <xref href="Weft.Rendering.GpuFrameData.RayShadows" data-throw-if-not-resolved="false"></xref> <code>z</code> (<code>RT_SHADOW_*</code> in <code>forward.slang</code>'s variant).</p>
+<p><a href="../Weft.Rendering.RenderScene/">RenderScene</a></p>
+<p>One <xref href="Weft.Rendering.GpuModel" data-throw-if-not-resolved="false"></xref> placed in the world, with the lights and sky it is lit with. The lights can be changed every frame.
+The model's own coordinates (instance transforms, light positions, bounds) are relative to the scene's <xref href="Weft.Rendering.RenderScene.Origin" data-throw-if-not-resolved="false"></xref>, a position in the
+double-precision world; every frame the renderer turns them into offsets from the camera, so a scene can be anywhere in the world.
+For many models, or for models placed by entities, see <xref href="Weft.Rendering.RenderWorld" data-throw-if-not-resolved="false"></xref>.</p>
+<p><a href="../Weft.Rendering.RenderSettings/">RenderSettings</a></p>
+<p><a href="../Weft.Rendering.RenderStats/">RenderStats</a></p>
+<p>What a frame drew. <code>Draws</code> counts draw calls of the opaque, masked and blended draws that were seen (a surviving opaque or masked instance twice: depth prepass and forward pass); <code>Culled</code> the instances left out;
+<code>ShadowDraws</code> the draws made into shadow maps: every instance that survived a cascade's culling counts once for the cascade, and once for each of the shadow tiles of a local light whose sphere it touches (a point light has six).
+<code>Draws</code>, <code>Culled</code>, <code>ShadowDraws</code> and <code>Occluded</code> come from the GPU's culling and are those of an earlier frame (<xref href="Weft.Rendering.SceneRenderer.LastStats" data-throw-if-not-resolved="false"></xref>).
+<code>Occluded</code> is the opaque and masked instances inside the view that the depth hid and no draw was made for (<code>Culled</code> counts those outside it). <code>Textures</code> is the texture streamer's state (see <xref href="Weft.Rendering.SceneRenderer.TextureStats" data-throw-if-not-resolved="false"></xref>) and <code>Models</code> the model library's, when the frame was drawn from a <xref href="Weft.Rendering.RenderWorld" data-throw-if-not-resolved="false"></xref> (see <xref href="Weft.Rendering.ModelLibrary.Stats" data-throw-if-not-resolved="false"></xref>).
+<code>PathTracerSamples</code> is the samples per pixel the path tracer's sum holds after the frame (0 for a frame the raster passes drew). <code>Gi</code> is what the light probes did (all zero without volumes).
+<code>LodClusters</code> and <code>LodTriangles</code> are the clusters, and their triangles, that the camera drew of the meshes drawn by clusters (Docs/engine/graphics/cluster-lod.md); each cluster is also a draw of
+<code>Draws</code> (twice, like an instance), and a mesh drawn by clusters is never counted in <code>Culled</code> or <code>Occluded</code>. They come from the GPU like <code>Draws</code>.
+<code>TerrainPatches</code> is the patches of terrain the camera's view drew this frame (all the terrains', each of 32 x 32 quads: Docs/engine/terrain.md) and <code>TerrainCapped</code> whether the selection had to shrink the ranges of the levels to keep to its cap on patches.
+<code>Particles</code> is the particles alive (counted by the GPU, read back like <code>Draws</code>: those of an earlier frame), <code>ParticleInstances</code> the effect instances that have their particles in the pool and <code>ParticlesDropped</code> those left out because the pool is full: both are this frame's.</p>
+<p><a href="../Weft.Rendering.RenderWorld/">RenderWorld</a></p>
+<p>An ECS <xref href="Weft.Rendering.RenderWorld.World" data-throw-if-not-resolved="false"></xref> as something to draw: every entity with a <xref href="Weft.Rendering.ModelRenderer" data-throw-if-not-resolved="false"></xref> and a <xref href="Weft.Ecs.WorldTransform" data-throw-if-not-resolved="false"></xref> shows its model there, every <xref href="Weft.Rendering.Light" data-throw-if-not-resolved="false"></xref> lights
+it, a <xref href="Weft.Rendering.SkyEnvironment" data-throw-if-not-resolved="false"></xref> is its sky, and the entity with <xref href="Weft.Rendering.MainCamera" data-throw-if-not-resolved="false"></xref> is the eye (<xref href="Weft.Rendering.RenderWorld.TryGetMainCamera(Weft.Rendering.Camera)" data-throw-if-not-resolved="false"></xref>). Nothing is copied: the world is read when a frame is rendered, so what the
+systems moved this frame is what is drawn.</p>
+<p><a href="../Weft.Rendering.SceneRenderer/">SceneRenderer</a></p>
+<p>The Forward+ renderer. Every frame it builds a render graph: a GPU culling pass that lists the opaque and masked draws (frustum and, from the second frame, occlusion by a depth pyramid)
+for the camera and the shadow views, the shadow passes, a depth prepass, a light-culling compute pass over the 16 x 9 x 24 cluster grid,
+the PBR forward pass (opaque and alpha-masked, the sky of a <xref href="Weft.Rendering.SkyEnvironment" data-throw-if-not-resolved="false"></xref>, then blended draws far to near), and a tone-mapping pass into the target.
+What each feature adds is in its own part of the class: SceneRendererInstances.cs, SceneRendererCulling.cs, SceneRendererShadows.cs, SceneRendererRayTracing.cs, SceneRendererGi.cs, SceneRendererPathTracer.cs,
+SceneRendererTextureFeedback.cs and SceneRendererPostProcess.cs; this part makes the frame from them (<xref href="Weft.Rendering.SceneRenderer.RenderSource(Weft.Graphics.Frame%2cWeft.Rendering.IRenderSource%2cWeft.Rendering.Camera%2cWeft.Rendering.RenderTarget%40%2cWeft.Rendering.RenderSettings%2cWeft.Rendering.IRenderOverlay)" data-throw-if-not-resolved="false"></xref>).</p>
+<p><a href="../Weft.Rendering.ShadowMath/">ShadowMath</a></p>
+<p>Pure math for cascaded directional shadow maps and local spot/point shadow atlas packing.</p>
+<p><a href="../Weft.Rendering.TerrainDrawFlags/">TerrainDrawFlags</a></p>
+<p>The bits of <xref href="Weft.Rendering.GpuTerrainDraw.Splats" data-throw-if-not-resolved="false"></xref>'s w.</p>
+<p><a href="../Weft.Rendering.TerrainLibrary/">TerrainLibrary</a></p>
+<p>The terrains that entities name (<xref href="Weft.Rendering.Terrain.Asset" data-throw-if-not-resolved="false"></xref> is an id from here; scripts see this as <code>terrain</code> and ask it for the ground under a point). A <code>.wter</code> document is given an id by path, read the
+first time something needs it (with its maps), and read again when its file, a map or a material it names changes, under the same id: <xref href="Weft.Rendering.TerrainLibrary.RevisionOf(System.UInt32)" data-throw-if-not-resolved="false"></xref> then counts up, and what was made from the ground (a
+physics body, a GPU texture) is made again. A file that does not load is logged once and is no ground; the old ground stays when an edit of a loaded one does not load. Everything runs on the thread that updates the session.</p>
+<p><a href="../Weft.Rendering.TerrainMath/">TerrainMath</a></p>
+<p>The arithmetic of a terrain's vertices that the vertex shader (<code>terrain.slang</code>) does, as the CPU twin the tests compare the geometry with.</p>
+<p><a href="../Weft.Rendering.TerrainSelector/">TerrainSelector</a></p>
+<p>Chooses what a view draws of a terrain (CDLOD: continuous distance-dependent levels of detail over the terrain's quadtree of boxes, <code>Docs/engine/terrain.md</code>). Level <code>L</code> is drawn where the camera is at least
+<code>range(L - 1)</code> from the node's box and the parent's is within <code>range(L)</code>, a range being <xref href="Weft.Rendering.TerrainSelector.Range(Weft.Content.Terrain.TerrainData%2cSystem.Int32%2cSystem.Single)" data-throw-if-not-resolved="false"></xref>: <code>rangeScale</code> node widths of its level, so the distances double with each level.
+The selection covers the terrain exactly once, is balanced (neighbours differ by one level at most, so that the edges can be made to meet without cracks: <xref href="Weft.Rendering.TerrainEdges" data-throw-if-not-resolved="false"></xref>), leaves out the nodes outside the
+view's volume and keeps to a cap on nodes by widening the ranges until it does. Pure CPU, no allocation once it has run for a terrain: one selector is kept for each terrain and view.</p>
+<h3 id="structs">Structs<a class="headerlink" href="#structs" title="Permanent link">&para;</a></h3>
+<p><a href="../Weft.Rendering.Animator/">Animator</a></p>
+<p>Plays skeletal animations on an entity that also has a <xref href="Weft.Rendering.ModelRenderer" data-throw-if-not-resolved="false"></xref>.
+AnimationSystem advances <xref href="Weft.Rendering.Animator.Time" data-throw-if-not-resolved="false"></xref> each frame, evaluates the active clip, and uploads skinning matrices to the GPU.</p>
+<p><a href="../Weft.Rendering.BsdfAngles/">BsdfAngles</a></p>
+<p>The cosines of one direction of light (<code>BsdfAngles</code> in <code>bsdf.slang</code>), with the dot products with the surface's tangent frame (zero when it has none) and the clearcoat's own.</p>
+<p><a href="../Weft.Rendering.BsdfEnergy/">BsdfEnergy</a></p>
+<p>What a surface reflects of a uniform white environment, seen from one angle (<code>BsdfEnergy</code> in <code>bsdf.slang</code>).</p>
+<p><a href="../Weft.Rendering.BsdfLobes/">BsdfLobes</a></p>
+<p>The probability of drawing a direction from each lobe (<code>BsdfLobes</code> in <code>bsdf.slang</code>); the four add up to 1.</p>
+<p><a href="../Weft.Rendering.BsdfLookups/">BsdfLookups</a></p>
+<p>The numbers the BSDF reads from tables for a surface seen at one angle (<code>BsdfLookups</code> in <code>bsdf.slang</code>).</p>
+<p><a href="../Weft.Rendering.BsdfSurface/">BsdfSurface</a></p>
+<p>The parameters of a surface's lobes (<code>BsdfSurface</code> in <code>bsdf.slang</code>).</p>
+<p><a href="../Weft.Rendering.BsdfValue/">BsdfValue</a></p>
+<p>The value of the BSDF for one direction of light, one member per lobe (without the cosine of the light's angle).</p>
+<p><a href="../Weft.Rendering.CameraComponent/">CameraComponent</a></p>
+<p>A perspective camera at the entity's <xref href="Weft.Ecs.WorldTransform" data-throw-if-not-resolved="false"></xref>, looking along its -Z. The entity that also has <xref href="Weft.Rendering.MainCamera" data-throw-if-not-resolved="false"></xref> is the one the world is drawn through.
+Roll is ignored: the camera turns about +Y (yaw) and then up or down (pitch).</p>
+<p><a href="../Weft.Rendering.CascadeData/">CascadeData</a></p>
+<p>One directional shadow cascade computed for a frame.</p>
+<p><a href="../Weft.Rendering.GiStats/">GiStats</a></p>
+<p>What global illumination did in the last frame that had volumes (all zero when it did not run).</p>
+<p><a href="../Weft.Rendering.GiVolume/">GiVolume</a></p>
+<p>A volume of light probes that gives the scene's diffuse ambient light (dynamic diffuse global illumination, see <code>Docs/manual/graphics/global-illumination.md</code>): a regular grid of probes in an axis-aligned
+box centred on the entity's position, which trace rays through the scene every frame and keep what light reaches them. A surface inside the box takes its ambient light from the probes around it instead of
+from the sky alone, so a room lit through a window is lit by the light that bounces in it. It needs a GPU that can trace rays (<code>GraphicsDevice.SupportsRayQuery</code>) and does nothing without one. The entity's
+<b>rotation and scale are ignored</b>: the box is always axis-aligned and <xref href="Weft.Rendering.GiVolume.Size" data-throw-if-not-resolved="false"></xref> is in metres. Every field is made so that 0 is the usual value, which is what a scene file that leaves it out
+gets: a size of 0 on an axis is 10 metres (5 for the height), and so on. At most four volumes are active, the ones nearest the camera.</p>
+<p><a href="../Weft.Rendering.GiVolumePlacement/">GiVolumePlacement</a></p>
+<p>A <xref href="Weft.Rendering.GiVolume" data-throw-if-not-resolved="false"></xref> of a scene (<xref href="Weft.Rendering.RenderScene.GiVolumes" data-throw-if-not-resolved="false"></xref>): the volume and where its box is centred, relative to the scene's origin.</p>
+<p><a href="../Weft.Rendering.GpuBloomPush/">GpuBloomPush</a></p>
+<p>Push constants for the bloom downsample and upsample compute passes (<code>bloom.slang</code>).</p>
+<p><a href="../Weft.Rendering.GpuClusterChunk/">GpuClusterChunk</a></p>
+<p>Up to 64 clusters of one instance drawn by clusters, which one workgroup of the cull pass tests (<code>ClusterChunk</code> in <code>cull.slang</code>), 16 bytes.</p>
+<p><a href="../Weft.Rendering.GpuCullData/">GpuCullData</a></p>
+<p>What the cull pass reads (<code>CullData</code> in <code>cull.slang</code>), 224 bytes.</p>
+<p><a href="../Weft.Rendering.GpuCullPush/">GpuCullPush</a></p>
+<p>Push constants of the cull pass.</p>
+<p><a href="../Weft.Rendering.GpuCullRange/">GpuCullRange</a></p>
+<p>A run of the cull pass's commands (<code>CullRange</code> in <code>cull.slang</code>): the instances of one bucket whose indices are in one block of the geometry pool.</p>
+<p><a href="../Weft.Rendering.GpuDebugPush/">GpuDebugPush</a></p>
+<p><a href="../Weft.Rendering.GpuDfgPush/">GpuDfgPush</a></p>
+<p>The push constants of <code>dfg.slang</code>, which makes the DFG table.</p>
+<p><a href="../Weft.Rendering.GpuDrawPush/">GpuDrawPush</a></p>
+<p>Push constants of the depth and forward passes. Which instance a draw is for is its first instance (the vertex shader reads it as <code>SV_VulkanInstanceID</code>): an index in the frame's instance buffer,
+whose record has the vertices, the materials and the rest. A direct draw passes it to <code>DrawIndexed</code>; the cull pass writes it into the commands of the indirect ones.</p>
+<p><a href="../Weft.Rendering.GpuEmitter/">GpuEmitter</a></p>
+<p>An emitter baked for the GPU, 1728 bytes (<code>ParticleBake</code> makes it from an <code>EmitterDesc</code>): twelve rows of numbers, then the size and speed curves and the colour gradient as 64 samples each, which are
+looked at with a linear blend between two neighbours. The rows mix floats and the bits of unsigned integers; <code>particles_common.slang</code> names each. The record is read-only for the passes.</p>
+<p><a href="../Weft.Rendering.GpuEmitterCurves/">GpuEmitterCurves</a></p>
+<p>The size factor and speed factor over a particle's life, two samples to a <xref href="System.Numerics.Vector4" data-throw-if-not-resolved="false"></xref>: 64 samples in 32 elements (sample <code>i</code> is in element <code>i / 2</code>: xy when <code>i</code> is even, zw when it is odd).</p>
+<p><a href="../Weft.Rendering.GpuEmitterGradient/">GpuEmitterGradient</a></p>
+<p>The colour gradient over a particle's life, sampled 64 times (linear RGBA, 32 bits a channel).</p>
+<p><a href="../Weft.Rendering.GpuExposurePush/">GpuExposurePush</a></p>
+<p>The push constants of both auto-exposure passes (<code>exposure.slang</code>).</p>
+<p><a href="../Weft.Rendering.GpuFrameData/">GpuFrameData</a></p>
+<p><a href="../Weft.Rendering.GpuFramePush/">GpuFramePush</a></p>
+<p><a href="../Weft.Rendering.GpuGiBlendPush/">GpuGiBlendPush</a></p>
+<p>Push constants of the blend passes ("GI blend irradiance", "GI blend distance": <code>gi_blend.slang</code>), the "GI borders" pass (<code>gi_borders.slang</code>, which uses the first two fields) and the "GI relocate" pass
+(<code>gi_relocate.slang</code>), one dispatch for each volume.</p>
+<p><a href="../Weft.Rendering.GpuGiProbesPush/">GpuGiProbesPush</a></p>
+<p>Push constants of the probe visualisation ("GI probes gather" and "GI probes": <code>gi_probes.slang</code>), one dispatch and two draws for each volume.</p>
+<p><a href="../Weft.Rendering.GpuGiTracePush/">GpuGiTracePush</a></p>
+<p>Push constants of the "GI trace" pass (<code>gi_trace.slang</code>), one dispatch for each volume.</p>
+<p><a href="../Weft.Rendering.GpuGiVolume/">GpuGiVolume</a></p>
+<p>One volume of light probes as the shaders read it (<code>GiVolumeRecord</code> in <code>common.slang</code>, 112 bytes). The positions are relative to the camera, like everything the frame draws. The first probe update of the
+frame and the number of probes this frame updates are in <xref href="Weft.Rendering.GpuGiVolume.Update" data-throw-if-not-resolved="false"></xref>.</p>
+<p><a href="../Weft.Rendering.GpuGtaoPush/">GpuGtaoPush</a></p>
+<p>Push constants for Ground-Truth Ambient Occlusion and its bilateral spatial denoise (<code>gtao.slang</code>).</p>
+<p><a href="../Weft.Rendering.GpuHizPush/">GpuHizPush</a></p>
+<p>Push constants of the passes that build the depth pyramid (<code>hiz.slang</code>).</p>
+<p><a href="../Weft.Rendering.GpuInstance/">GpuInstance</a></p>
+<p>One mesh instance of the frame, everything a draw and the GPU's culling read: where it is, the box around it, where its vertices, indices and materials are, and how it is drawn.
+The renderer writes the whole buffer every frame. 224 bytes, a multiple of 16, the same layout as <code>Instance</code> in <code>common.slang</code>.</p>
+<p><a href="../Weft.Rendering.GpuLight/">GpuLight</a></p>
+<p><a href="../Weft.Rendering.GpuLocalShadow/">GpuLocalShadow</a></p>
+<p>One local (spot or point-face) shadow tile in the atlas (<code>LocalShadow</code> in <code>common.slang</code>).</p>
+<p><a href="../Weft.Rendering.GpuLodCluster/">GpuLodCluster</a></p>
+<p>A cluster of a mesh's levels of detail on the GPU (<code>LodCluster</code> in <code>cull.slang</code>, from <xref href="Weft.Content.ClusterData" data-throw-if-not-resolved="false"></xref>), 48 bytes: the spheres its error and its parent's are measured from, in the
+mesh's space, and its triangles in the mesh's indices (counted from the mesh's first one: its own, then its levels').</p>
+<p><a href="../Weft.Rendering.GpuMaterial/">GpuMaterial</a></p>
+<p><a href="../Weft.Rendering.GpuParticle/">GpuParticle</a></p>
+<p>One particle in the pool, 64 bytes. Its position is relative to the instance's anchor (a world space emitter) or to the emitter (a local space one). The pool is read and written by the GPU only.</p>
+<p><a href="../Weft.Rendering.GpuParticleJob/">GpuParticleJob</a></p>
+<p>What one range does in a frame, 112 bytes, written by the CPU into the frame's upload memory: where the particles are drawn from, how much time passes, how many spawn and from what seed. One for each emitter of each
+instance, in the order they are drawn (far to near).</p>
+<p><a href="../Weft.Rendering.GpuParticlePush/">GpuParticlePush</a></p>
+<p>The push constants of every particle pass (<code>particles_common.slang</code>'s <code>ParticlePush</code>), 104 bytes.</p>
+<p><a href="../Weft.Rendering.GpuParticleRange/">GpuParticleRange</a></p>
+<p>The counters of one range of the pool (a range is the slots of one emitter of one effect instance), 32 bytes, kept on the GPU: the offset and capacity of the range, the particles alive (in the current list), the slots free (on
+the stack), the particles the other list has been given this frame, and which list is the current. The lists and the stack are in one buffer, indexed from the range's offset.</p>
+<p><a href="../Weft.Rendering.GpuParticleSortJob/">GpuParticleSortJob</a></p>
+<p>A range that is sorted in a frame (<code>particles_common.slang</code>'s <code>ParticleSortJob</code>), 32 bytes.</p>
+<p><a href="../Weft.Rendering.GpuPathTracePush/">GpuPathTracePush</a></p>
+<p>Push constants of the path tracer (<code>pathtrace.slang</code>, 80 bytes).</p>
+<p><a href="../Weft.Rendering.GpuRtAoPush/">GpuRtAoPush</a></p>
+<p>Push constants of the ray-traced ambient occlusion (<code>rt_ao.slang</code>). The first fields are the ones <xref href="Weft.Rendering.GpuGtaoPush" data-throw-if-not-resolved="false"></xref> has by the same names, which the depth functions <code>gtao.slang</code> shares read.</p>
+<p><a href="../Weft.Rendering.GpuShadowCascade/">GpuShadowCascade</a></p>
+<p>One directional shadow cascade (<code>ShadowCascade</code> in <code>common.slang</code>).</p>
+<p><a href="../Weft.Rendering.GpuShadowPush/">GpuShadowPush</a></p>
+<p>Push constants for rendering into a directional cascade or local shadow atlas tile. The instance is the draw's first instance (see <xref href="Weft.Rendering.GpuDrawPush" data-throw-if-not-resolved="false"></xref>).</p>
+<p><a href="../Weft.Rendering.GpuSkinningPush/">GpuSkinningPush</a></p>
+<p>Push constants for the GPU compute skinning pass (<code>skinning.slang</code>).</p>
+<p><a href="../Weft.Rendering.GpuTaaPush/">GpuTaaPush</a></p>
+<p>Push constants for Temporal Anti-Aliasing (<code>taa.slang</code>).</p>
+<p><a href="../Weft.Rendering.GpuTerrainColorPush/">GpuTerrainColorPush</a></p>
+<p>The push constants of the bake of a terrain's colour map (<code>terrain_colormap.slang</code>). 24 bytes.</p>
+<p><a href="../Weft.Rendering.GpuTerrainDraw/">GpuTerrainDraw</a></p>
+<p>What a draw of a terrain reads (<code>TerrainDraw</code> in <code>terrain.slang</code>): where the terrain is, its maps and layers, and how its levels morph. One is written for every view that draws the terrain in a frame, in
+the frame's upload arena. 288 bytes.</p>
+<p><a href="../Weft.Rendering.GpuTerrainLayer/">GpuTerrainLayer</a></p>
+<p>One painted layer as the shader reads it: its material (a <xref href="Weft.Rendering.GpuMaterial" data-throw-if-not-resolved="false"></xref>, by device address) and the metres of ground one repeat of its textures covers. 16 bytes.</p>
+<p><a href="../Weft.Rendering.GpuTerrainNode/">GpuTerrainNode</a></p>
+<p>One patch a view draws: where its corner is relative to the camera (x and z, metres), its level and how it borders its neighbours, and its place in the tree. 16 bytes.</p>
+<p><a href="../Weft.Rendering.GpuTerrainPush/">GpuTerrainPush</a></p>
+<p>The push constants of the terrain's draws (the depth prepass, the sun's cascades and the forward pass): the frame, the first command of an indirect draw (always 0: the first two are what <code>forward_common.slang</code>
+reads from every pass's push constants), the draw's record, its nodes (one instance of the draw each) and, for a cascade, the view-projection (0 for the camera's, which the frame has). 40 bytes.</p>
+<p><a href="../Weft.Rendering.GpuTlasPush/">GpuTlasPush</a></p>
+<p>Push constants of the pass that writes the top-level acceleration structure's instance records from the frame's instances (<code>tlas_instances.slang</code>).</p>
+<p><a href="../Weft.Rendering.GpuTonemapPush/">GpuTonemapPush</a></p>
+<p>Push constants for the final tone-mapping and bloom composite pass (<code>tonemap.slang</code>).</p>
+<p><a href="../Weft.Rendering.GpuTracePush/">GpuTracePush</a></p>
+<p>Push constants of the ray tracing pass (<code>rt_trace.slang</code>): <xref href="Weft.Rendering.GpuTraceRay" data-throw-if-not-resolved="false"></xref>s in, <xref href="Weft.Rendering.GpuTraceResult" data-throw-if-not-resolved="false"></xref>s out.</p>
+<p><a href="../Weft.Rendering.GpuTraceRay/">GpuTraceRay</a></p>
+<p>A ray for the pass that traces a list of rays against the frame's top-level structure (<code>rt_trace.slang</code>): camera-relative, 32 bytes.</p>
+<p><a href="../Weft.Rendering.GpuTraceResult/">GpuTraceResult</a></p>
+<p>What one ray found (<code>rt_trace.slang</code>), 32 bytes.</p>
+<p><a href="../Weft.Rendering.Gt7ToneMapping/">Gt7ToneMapping</a></p>
+<p>The Gran Turismo 7 tone mapping operator, on the CPU: the twin of the one in <code>tonemap.slang</code>, which the tests compare it with. It is a port of Polyphony Digital's sample
+implementation <code>gt7_tone_mapping.cpp</code> (version 1.0, MIT licence, Copyright (c) 2025 Polyphony Digital Inc.; the notice is in <code>Legal/THIRD_PARTY_NOTICES.md</code>).</p>
+<p>
+The operator works on linear Rec.2020 colors in "frame-buffer" units, where 1.0 is <xref href="Weft.Rendering.Gt7ToneMapping.ReferenceLuminance" data-throw-if-not-resolved="false"></xref> (100) cd/m2. It tone-maps each channel with a curve (a toe, a linear section and an
+exponential shoulder that converges on the display's peak), then blends that with a version whose lightness comes from the curved color but whose chroma (in ICtCp) is kept and faded out
+near the peak, so bright colors desaturate towards white instead of changing hue. In SDR mode the peak is <xref href="Weft.Rendering.Gt7ToneMapping.SdrPaperWhite" data-throw-if-not-resolved="false"></xref> (250 cd/m2) and the result is scaled so that 1.0
+is the display's white, ready for the sRGB transfer function.
+</p>
+
+<p><a href="../Weft.Rendering.Light/">Light</a></p>
+<p>A light at the entity's <xref href="Weft.Ecs.WorldTransform" data-throw-if-not-resolved="false"></xref>, shining along its -Z (as glTF lights do). A directional light is the world's sun: its color and direction set the sun (the
+first one wins), and its position does not matter.</p>
+<p><a href="../Weft.Rendering.LocalShadowTile/">LocalShadowTile</a></p>
+<p>A local (spot or point-face) shadow tile packed into the local shadow atlas.</p>
+<p><a href="../Weft.Rendering.MainCamera/">MainCamera</a></p>
+<p>Marks the <xref href="Weft.Rendering.CameraComponent" data-throw-if-not-resolved="false"></xref> the world is drawn through (the first one found, when several have it).</p>
+<p><a href="../Weft.Rendering.MaterialSlots/">MaterialSlots</a></p>
+<p>Replaces single materials of the model that the entity's <xref href="Weft.Rendering.ModelRenderer" data-throw-if-not-resolved="false"></xref> draws, one <code>.wmat</code> for each of the model's material slots (<xref href="Weft.Rendering.GpuModel.MaterialNames" data-throw-if-not-resolved="false"></xref>: slot
+<code>i</code> is the <code>i</code>th material of the model, and every mesh that uses it). A slot that is 0 is not overridden: it is drawn with <xref href="Weft.Rendering.ModelRenderer.Material" data-throw-if-not-resolved="false"></xref> when that is set (the one
+that replaces every slot), and with the model's own material otherwise. A slot a model does not have is ignored. A component is a fixed block of numbers, so there are <xref href="Weft.Rendering.MaterialSlots.Capacity" data-throw-if-not-resolved="false"></xref> slots:
+a model with more keeps the rest of its own materials. A scene saves it as <code>&lt;MaterialSlots Slot2="res://materials/glass.wmat"/&gt;</code>, and scripts set a slot by name with
+<code>models:set_material_slot</code>.</p>
+<p><a href="../Weft.Rendering.ModelLibraryStats/">ModelLibraryStats</a></p>
+<p>What <xref href="Weft.Rendering.ModelLibrary" data-throw-if-not-resolved="false"></xref> holds and is doing, for the overlay and the profiler.</p>
+<p><a href="../Weft.Rendering.ModelPart/">ModelPart</a></p>
+<p>One mesh instance of a model as the editor sees it for picking: the box around its mesh, placed in the model's space by the instance's matrix, and the material slot it is drawn with. A model's
+parts are what a ray is tested against to find which material a pointer is over (see <xref href="Weft.Rendering.ModelLibrary.PartsOf(System.UInt32)" data-throw-if-not-resolved="false"></xref>).</p>
+<p><a href="../Weft.Rendering.ModelRenderer/">ModelRenderer</a></p>
+<p>Draws a model at the entity's <xref href="Weft.Ecs.WorldTransform" data-throw-if-not-resolved="false"></xref>: its position, rotation and scale place every mesh of the model. <xref href="Weft.Rendering.ModelRenderer.Model" data-throw-if-not-resolved="false"></xref> is an id from the
+<xref href="Weft.Rendering.ModelLibrary" data-throw-if-not-resolved="false"></xref> (<code>models.load</code> in scripts); 0, or an id the library no longer knows, draws nothing. Many entities may share a model.</p>
+<p><a href="../Weft.Rendering.ParticleEmitter/">ParticleEmitter</a></p>
+<p>Plays a particle effect (<code>.wfx</code>, see <code>Docs/manual/graphics/particle-effects.md</code>) at the entity: the emitters of the effect spawn particles from the entity's position, turned and carried as the entity is. The entity
+needs a <xref href="Weft.Ecs.Transform" data-throw-if-not-resolved="false"></xref>; the effect is played from its start when the component is added and again when the effect changes or its file does. Every field is made so that 0 is the usual value, which is
+what a scene file that leaves it out gets.</p>
+<p><a href="../Weft.Rendering.ParticleStep/">ParticleStep</a></p>
+<p>What one playing effect did since the renderer last asked (<xref href="Weft.Rendering.ParticleSystem.TakeSteps(System.Collections.Generic.List%7bWeft.Rendering.ParticleStep%7d%2cSystem.Collections.Generic.List%7bSystem.Int32%7d)" data-throw-if-not-resolved="false"></xref>): the session updates several times for each frame that is drawn (or none), and each update adds to the instance's
+pending step, so a step is the sum of those updates (<xref href="Weft.Rendering.ParticleStep.Dt" data-throw-if-not-resolved="false"></xref> and the spawn counts added, the newest placement, the flags put together). The renderer plays it on the GPU: it clears the instance's particles when
+<xref href="Weft.Rendering.ParticleStep.Cleared" data-throw-if-not-resolved="false"></xref>, ages and moves the ones alive by <xref href="Weft.Rendering.ParticleStep.Dt" data-throw-if-not-resolved="false"></xref>, then spawns <xref href="Weft.Rendering.ParticleStep.SpawnCount" data-throw-if-not-resolved="false"></xref> numbers of new ones, one count for each emitter of <xref href="Weft.Rendering.ParticleStep.Effect" data-throw-if-not-resolved="false"></xref>, in the list of spawns the step was
+taken with. An instance is in the list on every frame it lives, also when it did nothing, so that the renderer knows which instances exist.</p>
+<p><a href="../Weft.Rendering.PostProcess/">PostProcess</a></p>
+<p>Scene post-processing and camera settings: exposure, tone mapping, GTAO, TAA and Bloom. When present in a world, the first entity found supplies the frame's
+settings; player settings (<code>graphics.gtao</code>, <code>graphics.taa</code>, <code>graphics.bloom</code>) still gate each effect off when disabled. The exposure and the tone mapper are the scene's own and no player
+setting gates them. A field a scene file leaves out is 0, so for the exposure fields 0 is what a scene that says nothing gets: automatic exposure, no compensation, the GT7 tone mapper, and (for the
+numbers where 0 makes no sense) the engine's default. See <code>Docs/manual/graphics/tone-mapping.md</code>.</p>
+<p><a href="../Weft.Rendering.RayTracingStats/">RayTracingStats</a></p>
+<p>What ray tracing's acceleration structures did in the last frame that built them (<xref href="Weft.Rendering.SceneRenderer.RayTracingStats" data-throw-if-not-resolved="false"></xref>).</p>
+<p><a href="../Weft.Rendering.RenderTarget/">RenderTarget</a></p>
+<p>Where the final image goes: the window's image, an offscreen one that is read back, or one that is drawn as a texture afterwards (an editor's viewport).</p>
+<p><a href="../Weft.Rendering.SkyEnvironment/">SkyEnvironment</a></p>
+<p>The sky of the world, and the light it sends from every direction (image-based lighting). It replaces <xref href="Weft.Rendering.RenderSettings.SkyColor" data-throw-if-not-resolved="false"></xref> behind the scene and the two-colour ambient light. The first
+one found in the world wins; its entity needs nothing else. Without one the world is drawn as before. See <code>Docs/manual/graphics/sky-and-ibl.md</code>.</p>
+<p><a href="../Weft.Rendering.Terrain/">Terrain</a></p>
+<p>A terrain (<code>.wter</code>, see <code>Docs/manual/terrain/terrain.md</code>): a square of ground made from a heightmap, drawn and collided with. The entity's position is the terrain's -x/-z corner, so the ground spreads from
+there along +x and +z for the asset's <code>size</code> metres, and its heights are relative to the entity's height. The entity's <b>rotation and scale are ignored</b>: a terrain is axis-aligned and its size and height range
+are the asset's. Several entities may name one asset and several terrains may stand in one scene (tiles of a bigger world). Every field is made so that 0 is the usual value, which is what a scene file that leaves it out gets.</p>
+<p><a href="../Weft.Rendering.TerrainCull/">TerrainCull</a></p>
+<p>The volume a view sees, as the selection culls nodes against it (in the camera-relative space the renderer works in).</p>
+<p><a href="../Weft.Rendering.TerrainLayerTable/">TerrainLayerTable</a></p>
+<p>The layers of a terrain, 8 at most.</p>
+<p><a href="../Weft.Rendering.TerrainMorphRanges/">TerrainMorphRanges</a></p>
+<p>The distances of the morph of each level of a terrain (<xref href="Weft.Rendering.TerrainSelector.MorphRange(Weft.Content.Terrain.TerrainData%2cSystem.Int32%2cSystem.Single)" data-throw-if-not-resolved="false"></xref>): the start and the end of level <code>i</code> are floats <code>2 * i</code> and <code>2 * i + 1</code>. Room for 10 levels.</p>
+<p><a href="../Weft.Rendering.TerrainNode/">TerrainNode</a></p>
+<p>One patch of the terrain that a view draws: the node (<code class="paramref">Level</code> 0 is the finest, a patch of <xref href="Weft.Content.Terrain.TerrainData.LeafQuads" data-throw-if-not-resolved="false"></xref> quads that are one cell wide; each level up doubles the quads' width) at column <code class="paramref">X</code> and row <code class="paramref">Z</code> of its level, and how it borders its neighbours.</p>
+<p><a href="../Weft.Rendering.TextureStreamStats/">TextureStreamStats</a></p>
+<p>What <xref href="Weft.Rendering.TextureStreamer" data-throw-if-not-resolved="false"></xref> holds and is doing, for the overlay and the profiler.</p>
+<p><a href="../Weft.Rendering.TextureTransforms/">TextureTransforms</a></p>
+<p>Two rows of the transform of each of the material's texture slots (<code>SLOT_*</code> in <code>common.slang</code>).</p>
+<p><a href="../Weft.Rendering.UInt4/">UInt4</a></p>
+<h3 id="interfaces">Interfaces<a class="headerlink" href="#interfaces" title="Permanent link">&para;</a></h3>
+<p><a href="../Weft.Rendering.IRenderOverlay/">IRenderOverlay</a></p>
+<p>Something drawn over the finished image: the dev overlay. It adds its own pass to the frame's graph.</p>
+<h3 id="enums">Enums<a class="headerlink" href="#enums" title="Permanent link">&para;</a></h3>
+<p><a href="../Weft.Rendering.DebugView/">DebugView</a></p>
+<p><a href="../Weft.Rendering.ExposureMode/">ExposureMode</a></p>
+<p>How the camera's exposure is chosen. A byte, which is what <code>PostProcess.ExposureMode</code> (a one-byte component field) holds; <xref href="Weft.Rendering.ExposureMode.Auto" data-throw-if-not-resolved="false"></xref> is 0, so a scene that says nothing gets it.</p>
+<p><a href="../Weft.Rendering.GiMode/">GiMode</a></p>
+<p>Which global illumination the renderer makes (Docs/engine/graphics/gi.md).</p>
+<p><a href="../Weft.Rendering.ModelState/">ModelState</a></p>
+<p>Where a model of the <xref href="Weft.Rendering.ModelLibrary" data-throw-if-not-resolved="false"></xref> is on its way to the GPU.</p>
+<p><a href="../Weft.Rendering.RayTracingMode/">RayTracingMode</a></p>
+<p>Whether the renderer keeps ray tracing's acceleration structures up to date (Docs/engine/graphics/ray-tracing.md). Later steps add the modes that use them.</p>
+<p><a href="../Weft.Rendering.SkySource/">SkySource</a></p>
+<p>What a <xref href="Weft.Rendering.SkyEnvironment" data-throw-if-not-resolved="false"></xref> shows behind the scene and lights it with.</p>
+<p><a href="../Weft.Rendering.TerrainEdges/">TerrainEdges</a></p>
+<p>How a node of the terrain's quadtree borders its neighbours, side by side: the nibble of Coarser says which sides have a neighbour one level coarser (the node's vertices on that side that the coarser
+grid does not have are fully morphed onto the coarser edge), the nibble of Finer which have one a level finer (the node's vertices on that side do not morph at all, so that the finer neighbour's vertices
+that coincide with them are where they are). A side is -x, +x, -z, +z: bits 0 to 3 of a nibble. Neighbours of the same level (and the terrain's own border) have none.</p>
+<p><a href="../Weft.Rendering.TextureQuality/">TextureQuality</a></p>
+<p>Controls how many top mip levels are dropped for world textures (<code>graphics.texture_quality</code>).</p>
+<p><a href="../Weft.Rendering.Tonemapper/">Tonemapper</a></p>
+<p>The tone mapper that turns the exposed HDR image into the display's range. See <code>Docs/manual/graphics/tone-mapping.md</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Weft Engine 0.2.2-alpha
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "toc.follow", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

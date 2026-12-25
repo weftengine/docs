@@ -1,0 +1,6589 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A free, open-source C# 3D engine made for crunching numbers.">
+      
+      
+      
+        <link rel="canonical" href="https://weftengine.github.io/docs/engine/native/native-libraries/">
+      
+      
+        <link rel="prev" href="../bindings/">
+      
+      
+        <link rel="next" href="../../platform/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/brand/variants/weft-mark-C.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Native libraries - Weft Engine</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#native-libraries" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Weft Engine" class="md-header__button md-logo" aria-label="Weft Engine" data-md-component="logo">
+      
+  <img src="../../../assets/brand/weft-mark-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Weft Engine
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Native libraries
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/weftengine/weft" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    weftengine/weft
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../about/introduction/" class="md-tabs__link">
+          
+  
+  
+  About
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../getting-started/" class="md-tabs__link">
+          
+  
+  
+  Getting started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../manual/" class="md-tabs__link">
+          
+  
+  
+  Manual
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  Engine development
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../api/" class="md-tabs__link">
+          
+  
+  
+  API reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Weft Engine" class="md-nav__button md-logo" aria-label="Weft Engine" data-md-component="logo">
+      
+  <img src="../../../assets/brand/weft-mark-dark.svg" alt="logo">
+
+    </a>
+    Weft Engine
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/weftengine/weft" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    weftengine/weft
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    About
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/download/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/building/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/first-game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Samples
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Samples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/samples/viewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/samples/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/samples/mods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/samples/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Manual
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editor
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Editor
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/editor/viewport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/editor/hierarchy-and-inspector/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hierarchy and Inspector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/editor/assets-panel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assets panel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/editor/graphs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Materials and graphs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/editor/play-and-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Play, diagnostics, and project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/editor/appearance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appearance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenes and prefabs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scenes and prefabs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/scenes/scenes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/scenes/prefabs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prefabs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assets and import
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Assets and import
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/assets/paths-and-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paths and file names
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/assets/import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset import
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/assets/assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/assets/formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/assets/defs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Definitions and schemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/assets/localization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Localization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/assets/saves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Save games
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting (Luau)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scripting (Luau)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/scripting/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/scripting/behaviours/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behaviours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/scripting/math/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vectors, rotations and positions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/scripting/tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks and game time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/scripting/tweens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tweens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/scripting/debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debugging scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running and debugging
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Running and debugging
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/running/runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running a game and testing scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/running/hot-reload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hot reload
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/running/devtools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dev tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/running/crashes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logs and crash reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graphics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Graphics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graphics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/models-lights-cameras/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Models, lights and cameras
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/materials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Materials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/custom-material-shaders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom material shaders
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/particle-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particle effects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/shadows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shadows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/ray-traced-shadows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ray-traced shadows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/ray-traced-reflections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ray-traced reflections and AO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/global-illumination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Global illumination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/path-tracer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Path tracer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/sky-and-ibl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sky and image-based lighting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/tone-mapping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exposure and tone mapping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/post-processing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/debug-drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debug drawing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/texture-streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Texture streaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/graphics/model-streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model streaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Physics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/physics/physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/physics/rigidbody-and-colliders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rigidbodies and colliders
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/physics/joints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Joints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/physics/ragdolls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ragdolls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/physics/vehicles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicles and hitches
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_9" id="__nav_4_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terrain
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Terrain
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/terrain/terrain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terrain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/navigation/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_11" id="__nav_4_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audio
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Audio
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/audio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/audio/sound-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sound events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_15" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_15" id="__nav_4_15_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking and Steam
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_15">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking and Steam
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/network/network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/network/replication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/network/steam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Steam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_16" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_16" id="__nav_4_16_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packages and mods
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_16_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_16">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Packages and mods
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/packages/packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packages and mods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/packages/game-manifest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game manifest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/packages/packs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_17" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_17" id="__nav_4_17_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exporting a game
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_17">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exporting a game
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exporting a game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manual/export/made-with-weft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Made with Weft
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engine development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Engine development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engine development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core/interop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core/math/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Math and the world
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core/reflection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core/profiling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profiling and SIMD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core/tracy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profiling with Tracy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../core/versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native code
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Native code
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bindings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native bindings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native libraries
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#luau-weftnativeluau" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Luau (Weft.Native.Luau)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vulkan-memory-allocator-weftnativevma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vulkan Memory Allocator (Weft.Native.Vma)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meshoptimizer-weftnativemeshopt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        meshoptimizer (Weft.Native.Meshopt)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zstd-weftnativezstd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        zstd (Weft.Native.Zstd)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#freetype-weftnativefreetype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FreeType (Weft.Native.FreeType)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cgltf-weftnativecgltf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cgltf (Weft.Native.Cgltf)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stb_image-weftnativestb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stb_image (Weft.Native.Stb)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#libktx-weftnativektx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        libktx (Weft.Native.Ktx)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#slang-weftnativeslang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Slang (Weft.Native.Slang)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jolt-physics-weftnativejolt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jolt Physics (Weft.Native.Jolt)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v-hacd-weftnativevhacd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V-HACD (Weft.Native.Vhacd)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recast-navigation-weftnativerecast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recast Navigation (Weft.Native.Recast)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tracy-weftnativetracy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tracy (Weft.Native.Tracy)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rmlui-weftnativermlui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RmlUi (Weft.Native.RmlUi)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#imguizmo-implot-and-imnodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ImGuizmo, ImPlot and imnodes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#openal-soft-weftnativeopenal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenAL Soft (Weft.Native.OpenAL)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#audio-decoders-weftnativeaudiodecode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audio decoders (Weft.Native.AudioDecode)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gamenetworkingsockets-weftnativenet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GameNetworkingSockets (Weft.Native.Net)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steamworks-weftnativesteam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steamworks (Weft.Native.Steam)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../audio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../network-replication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replication on the wire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../terrain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terrain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../content/loading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content loading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../content/import-pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Import pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../content/binary-formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Binary formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_13" id="__nav_5_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graphics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Graphics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../graphics/graphics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graphics API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../graphics/rendering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rendering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../graphics/texture-streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Texture streaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../graphics/model-streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model streaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../graphics/ray-tracing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ray tracing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../graphics/gi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Global illumination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../graphics/cluster-lod/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster levels of detail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../graphics/particles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../graphics/path-tracer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Path tracer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../graphics/bsdf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BSDF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../graphics/metal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devtools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dev tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scripting/debugger/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Luau debugger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_16" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_16" id="__nav_5_16_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using the engine from C#
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_16_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_16">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Using the engine from C#
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hosting/runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weft.Host and the session
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hosting/scenes-and-prefabs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenes and prefabs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hosting/physics-components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hosting/assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The asset database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hosting/scheduler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks and tweens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hosting/behaviours/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behaviours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hosting/input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hosting/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hosting/diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logs and crash reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hosting/content/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manifests, hot reload, packs and export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hosting/editor-extensions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editor extensions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_17" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_17" id="__nav_5_17_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_17">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/help-wanted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help wanted
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/continuous-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Continuous integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/writing-docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing docs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/icons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editor icons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Luau
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Luau
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/luau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/luau/reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/luau/enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C#
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C#
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/csharp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/csharp/namespaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Namespaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#luau-weftnativeluau" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Luau (Weft.Native.Luau)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vulkan-memory-allocator-weftnativevma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vulkan Memory Allocator (Weft.Native.Vma)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meshoptimizer-weftnativemeshopt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        meshoptimizer (Weft.Native.Meshopt)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zstd-weftnativezstd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        zstd (Weft.Native.Zstd)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#freetype-weftnativefreetype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FreeType (Weft.Native.FreeType)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cgltf-weftnativecgltf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cgltf (Weft.Native.Cgltf)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stb_image-weftnativestb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stb_image (Weft.Native.Stb)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#libktx-weftnativektx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        libktx (Weft.Native.Ktx)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#slang-weftnativeslang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Slang (Weft.Native.Slang)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jolt-physics-weftnativejolt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jolt Physics (Weft.Native.Jolt)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v-hacd-weftnativevhacd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V-HACD (Weft.Native.Vhacd)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recast-navigation-weftnativerecast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recast Navigation (Weft.Native.Recast)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tracy-weftnativetracy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tracy (Weft.Native.Tracy)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rmlui-weftnativermlui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RmlUi (Weft.Native.RmlUi)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#imguizmo-implot-and-imnodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ImGuizmo, ImPlot and imnodes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#openal-soft-weftnativeopenal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenAL Soft (Weft.Native.OpenAL)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#audio-decoders-weftnativeaudiodecode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audio decoders (Weft.Native.AudioDecode)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gamenetworkingsockets-weftnativenet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GameNetworkingSockets (Weft.Native.Net)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steamworks-weftnativesteam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steamworks (Weft.Native.Steam)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/weftengine/weft/edit/main/Docs/engine/native/native-libraries.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="native-libraries">Native libraries<a class="headerlink" href="#native-libraries" title="Permanent link">&para;</a></h1>
+<p>Raw C# bindings over third-party libraries and internal C shims. Provenance and build instructions live in <code>ThirdParty/README.md</code>.</p>
+<h2 id="luau-weftnativeluau">Luau (<code>Weft.Native.Luau</code>)<a class="headerlink" href="#luau-weftnativeluau" title="Permanent link">&para;</a></h2>
+<p>Embeds the Luau VM, compiler, and native code generator behind <code>Native/luau/weft_luau.h</code> (class <code>Lua</code>).</p>
+<div class="highlight"><pre><span></span><code><span class="n">State</span><span class="o">*</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Lua</span><span class="p">.</span><span class="n">NewVm</span><span class="p">(</span><span class="n">memoryLimit</span><span class="p">:</span><span class="w"> </span><span class="mi">64</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">);</span>
+<span class="n">Lua</span><span class="p">.</span><span class="n">LuaLOpenlibs</span><span class="p">(</span><span class="n">state</span><span class="p">);</span>
+<span class="n">Lua</span><span class="p">.</span><span class="n">PushManagedFunction</span><span class="p">(</span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Add</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span><span class="w">          </span><span class="c1">// [UnmanagedCallersOnly] static int Add(State*)</span>
+<span class="n">Lua</span><span class="p">.</span><span class="n">Rawsetfield</span><span class="p">(</span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="n">Lua</span><span class="p">.</span><span class="n">Globalsindex</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Lua</span><span class="p">.</span><span class="n">LoadSource</span><span class="p">(</span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="n">chunk</span><span class="p">,</span><span class="w"> </span><span class="n">source</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">CallResult</span><span class="p">.</span><span class="n">Ok</span><span class="p">)</span>
+<span class="w">    </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Lua</span><span class="p">.</span><span class="n">ProtectedCall</span><span class="p">(</span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">budgetMs</span><span class="p">);</span>
+<span class="n">Lua</span><span class="p">.</span><span class="n">CloseVm</span><span class="p">(</span><span class="n">state</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li><strong>Longjmp boundary:</strong> Built with <code>LUA_USE_LONGJMP</code>; longjmp must never cross a managed frame. Error-raising APIs (<code>lua_error</code>, <code>lua_call</code>, <code>luaL_check*</code>/<code>opt*</code>, metamethod table ops, <code>lua_yield</code>, <code>lua_pushcclosurek</code>) are excluded.</li>
+<li><strong>Managed callbacks:</strong> Return result count, or <code>Lua.Raise</code> with the error on top of the stack (the C wrapper calls <code>lua_error</code> after managed return). Upvalues start at index 2 (<code>Globalsindex - 2</code>).</li>
+<li><strong>Memory limits:</strong> Hard <code>NewVm</code>/<code>SetMemoryLimit</code> caps fail allocations only while Luau is topmost; allocations during managed callbacks or host calls succeed and raise on return. <code>SetCategoryLimit</code> enforces per-owner soft caps (<code>Setmemcat</code>) at call/loop boundaries.</li>
+<li><strong>Time budget &amp; bytecode:</strong> <code>ProtectedCall</code>/<code>ProtectedResume</code>/<code>SetTimeBudget</code> arm an interrupt watchdog checked on calls and loop back-edges (unswallowable by <code>pcall</code>, cannot interrupt long C builtins like <code>string.rep</code>). Free <code>LuauCompile</code> bytecode with <code>Lua.Free</code> (<code>LoadSource</code> handles it internally).</li>
+<li><strong>Codegen &amp; threading:</strong> <code>--!native</code> (<code>Luau::CodeGen</code>) is active on x64/arm64 (<code>NativeEnabled</code>); hardened macOS builds require <code>allow-jit</code>. One <code>State*</code> per thread.</li>
+</ul>
+<h2 id="vulkan-memory-allocator-weftnativevma">Vulkan Memory Allocator (<code>Weft.Native.Vma</code>)<a class="headerlink" href="#vulkan-memory-allocator-weftnativevma" title="Permanent link">&para;</a></h2>
+<p>Suballocates Vulkan GPU memory via class <code>Vma</code> and opaque handle structs (<code>Allocator</code>, <code>Allocation</code>, <code>Pool</code>).</p>
+<div class="highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">fns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">VulkanFunctions</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">VkGetInstanceProcAddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">getInst</span><span class="p">,</span><span class="w"> </span><span class="n">VkGetDeviceProcAddr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">getDev</span><span class="w"> </span><span class="p">};</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">info</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AllocatorCreateInfo</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">PhysicalDevice</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">phys</span><span class="p">,</span><span class="w"> </span><span class="n">Device</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="n">Instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inst</span><span class="p">,</span>
+<span class="w">    </span><span class="n">VulkanApiVersion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Vk</span><span class="p">.</span><span class="n">ApiVersion13</span><span class="p">,</span><span class="w"> </span><span class="n">PVulkanFunctions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">fns</span><span class="w"> </span><span class="p">};</span>
+<span class="n">Allocator</span><span class="o">*</span><span class="w"> </span><span class="n">allocator</span><span class="p">;</span>
+<span class="n">Vma</span><span class="p">.</span><span class="n">CreateAllocator</span><span class="p">(</span><span class="o">&amp;</span><span class="n">info</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">allocator</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li><strong>Dynamic Vulkan loading:</strong> Built without static Vulkan imports; loads entry points via the two supplied proc-addr pointers.</li>
+<li><strong>Flags &amp; virtual blocks:</strong> Flag typedefs map to <code>[Flags]</code> <code>*FlagBits</code> enums. <code>VirtualBlock</code> suballocates offsets without a GPU (used for engine buffers and tests).</li>
+</ul>
+<h2 id="meshoptimizer-weftnativemeshopt">meshoptimizer (<code>Weft.Native.Meshopt</code>)<a class="headerlink" href="#meshoptimizer-weftnativemeshopt" title="Permanent link">&para;</a></h2>
+<p>Provides vertex deduplication, cache/overdraw/fetch optimization, simplification, meshlets, and quantization (class <code>Meshopt</code>).</p>
+<div class="highlight"><pre><span></span><code><span class="k">nuint</span><span class="w"> </span><span class="n">unique</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Meshopt</span><span class="p">.</span><span class="n">GenerateVertexRemap</span><span class="p">(</span><span class="n">remap</span><span class="p">,</span><span class="w"> </span><span class="n">indices</span><span class="p">,</span><span class="w"> </span><span class="n">indexCount</span><span class="p">,</span><span class="w"> </span><span class="n">vertices</span><span class="p">,</span><span class="w"> </span><span class="n">vertexCount</span><span class="p">,</span><span class="w"> </span><span class="n">vertexSize</span><span class="p">);</span>
+<span class="n">Meshopt</span><span class="p">.</span><span class="n">RemapIndexBuffer</span><span class="p">(</span><span class="n">indices</span><span class="p">,</span><span class="w"> </span><span class="n">indices</span><span class="p">,</span><span class="w"> </span><span class="n">indexCount</span><span class="p">,</span><span class="w"> </span><span class="n">remap</span><span class="p">);</span>
+<span class="n">Meshopt</span><span class="p">.</span><span class="n">OptimizeVertexCache</span><span class="p">(</span><span class="n">indices</span><span class="p">,</span><span class="w"> </span><span class="n">indices</span><span class="p">,</span><span class="w"> </span><span class="n">indexCount</span><span class="p">,</span><span class="w"> </span><span class="n">unique</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li><strong>Import pipeline:</strong> The content loader runs <code>GenerateVertexRemap</code> -&gt; <code>RemapIndexBuffer</code>/<code>RemapVertexBuffer</code> -&gt; <code>OptimizeVertexCache</code> -&gt; <code>OptimizeVertexFetch</code>.</li>
+<li><strong>Naming:</strong> Keeps C parameter spellings; operates strictly on caller-owned buffers.</li>
+</ul>
+<h2 id="zstd-weftnativezstd">zstd (<code>Weft.Native.Zstd</code>)<a class="headerlink" href="#zstd-weftnativezstd" title="Permanent link">&para;</a></h2>
+<p>Compresses and decompresses asset packs and KTX 2 supercompression via the stable <code>zstd.h</code>/<code>zstd_errors.h</code> API (class <code>Zstd</code>).</p>
+<div class="highlight"><pre><span></span><code><span class="kt">byte</span><span class="p">[]</span><span class="w"> </span><span class="n">frame</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">byte</span><span class="p">[(</span><span class="kt">int</span><span class="p">)</span><span class="n">Zstd</span><span class="p">.</span><span class="n">CompressBound</span><span class="p">((</span><span class="k">nuint</span><span class="p">)</span><span class="n">data</span><span class="p">.</span><span class="n">Length</span><span class="p">)];</span>
+<span class="k">nuint</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Zstd</span><span class="p">.</span><span class="n">Compress</span><span class="p">(</span><span class="n">dst</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="k">nuint</span><span class="p">)</span><span class="n">frame</span><span class="p">.</span><span class="n">Length</span><span class="p">,</span><span class="w"> </span><span class="n">src</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="k">nuint</span><span class="p">)</span><span class="n">data</span><span class="p">.</span><span class="n">Length</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Zstd</span><span class="p">.</span><span class="n">IsError</span><span class="p">(</span><span class="n">size</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">InvalidDataException</span><span class="p">(</span><span class="n">Marshal</span><span class="p">.</span><span class="n">PtrToStringUTF8</span><span class="p">((</span><span class="n">IntPtr</span><span class="p">)</span><span class="n">Zstd</span><span class="p">.</span><span class="n">GetErrorName</span><span class="p">(</span><span class="n">size</span><span class="p">)));</span>
+</code></pre></div>
+<ul>
+<li><strong>API surface:</strong> One-shot (<code>Compress</code>/<code>Decompress</code>, <code>CompressBound</code>, <code>GetFrameContentSize</code>), streaming (<code>CompressStream2</code>/<code>DecompressStream</code>), contexts (<code>CreateCCtx</code>), and dictionaries (<code>CreateCDict</code>/<code>CreateDDict</code>).</li>
+<li><strong>Errors &amp; threading:</strong> Check failures with <code>IsError</code>/<code>GetErrorName</code>/<code>GetErrorCode</code>; <code>GetFrameContentSize</code> returns <code>ContentSizeUnknown</code> or <code>ContentSizeError</code> on unsized/invalid frames. Built with worker threads (<code>CParameter.NbWorkers</code>).</li>
+<li><strong>Shared dependency:</strong> <code>libktx</code> dynamically links this library; keep them adjacent.</li>
+</ul>
+<h2 id="freetype-weftnativefreetype">FreeType (<code>Weft.Native.FreeType</code>)<a class="headerlink" href="#freetype-weftnativefreetype" title="Permanent link">&para;</a></h2>
+<p>Rasterizes fonts for Dear ImGui and RmlUi (class <code>FT</code>, <code>FT_</code> prefix stripped).</p>
+<div class="highlight"><pre><span></span><code><span class="n">LibraryRec</span><span class="o">*</span><span class="w"> </span><span class="n">lib</span><span class="p">;</span><span class="w"> </span><span class="n">FT</span><span class="p">.</span><span class="n">InitFreeType</span><span class="p">(</span><span class="o">&amp;</span><span class="n">lib</span><span class="p">);</span>
+<span class="n">FtFaceRec</span><span class="o">*</span><span class="w"> </span><span class="n">face</span><span class="p">;</span>
+<span class="k">fixed</span><span class="w"> </span><span class="p">(</span><span class="kt">byte</span><span class="o">*</span><span class="w"> </span><span class="n">font</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fontBytes</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// keep memory pinned/native for the face's lifetime</span>
+<span class="w">    </span><span class="n">FT</span><span class="p">.</span><span class="n">NewMemoryFace</span><span class="p">(</span><span class="n">lib</span><span class="p">,</span><span class="w"> </span><span class="n">font</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">CLong</span><span class="p">(</span><span class="n">fontBytes</span><span class="p">.</span><span class="n">Length</span><span class="p">),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">CLong</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">face</span><span class="p">);</span>
+<span class="w">    </span><span class="n">FT</span><span class="p">.</span><span class="n">SetPixelSizes</span><span class="p">(</span><span class="n">face</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">);</span>
+<span class="w">    </span><span class="n">FT</span><span class="p">.</span><span class="n">LoadChar</span><span class="p">(</span><span class="n">face</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">CULong</span><span class="p">(</span><span class="sc">'A'</span><span class="p">),</span><span class="w"> </span><span class="n">FT</span><span class="p">.</span><span class="n">LoadRender</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Bitmap</span><span class="w"> </span><span class="n">bmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">face</span><span class="o">-&gt;</span><span class="n">Glyph</span><span class="o">-&gt;</span><span class="n">Bitmap</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><strong>Types &amp; errors:</strong> <code>FT_Library</code> is <code>LibraryRec*</code>, <code>FT_Face</code> is <code>FtFaceRec*</code>, C <code>long</code> is <code>CLong</code>. Zero <code>FT_Error</code> indicates success.</li>
+<li><strong>Included modules:</strong> TrueType/OpenType (<code>tt</code>, <code>cff</code>, <code>sfnt</code>), Type 1/CID/Type 42, PostScript helpers, auto-hinter, variable fonts (<code>ftmm</code>), color tables, internal zlib (WOFF 1/<code>.gz</code>), and smooth/monochrome/SDF renderers. Excludes bitmap/Windows fonts, PFR, SVG/color-PNG glyphs, WOFF 2, and HarfBuzz (<code>Native/freetype/weft_ftoption.h</code>, <code>weft_ftmodule.h</code>).</li>
+<li><strong>Licensing &amp; linkage:</strong> FreeType License requires attribution in shipped game credits (<code>Legal/THIRD_PARTY_NOTICES.md</code>). Linked by <code>cimgui</code> and <code>rmlui</code>.</li>
+</ul>
+<h2 id="cgltf-weftnativecgltf">cgltf (<code>Weft.Native.Cgltf</code>)<a class="headerlink" href="#cgltf-weftnativecgltf" title="Permanent link">&para;</a></h2>
+<p>Parses glTF 2.0 (<code>.gltf</code>/<code>.glb</code>) documents and unpacks accessor data (class <code>Cgltf</code>, <code>cgltf_</code> prefix stripped).</p>
+<div class="highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">opts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Options</span><span class="p">();</span><span class="w"> </span><span class="n">Data</span><span class="o">*</span><span class="w"> </span><span class="n">data</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Cgltf</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="o">&amp;</span><span class="n">opts</span><span class="p">,</span><span class="w"> </span><span class="n">bytes</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Result</span><span class="p">.</span><span class="n">Success</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">Cgltf</span><span class="p">.</span><span class="n">LoadBuffers</span><span class="p">(</span><span class="o">&amp;</span><span class="n">opts</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">path</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Result</span><span class="p">.</span><span class="n">Success</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Accessor</span><span class="o">*</span><span class="w"> </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">data</span><span class="o">-&gt;</span><span class="n">Meshes</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">Primitives</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">Attributes</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">Data</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Cgltf</span><span class="p">.</span><span class="n">AccessorUnpackFloats</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">dst</span><span class="p">,</span><span class="w"> </span><span class="n">floatCount</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="n">Cgltf</span><span class="p">.</span><span class="n">Free</span><span class="p">(</span><span class="n">data</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li><strong>Memory lifetime (critical under NativeAOT):</strong> Parsed <code>.glb</code> buffers and all strings point directly into the input buffer passed to <code>Parse</code>. Keep that buffer in unmanaged memory until <code>Cgltf.Free</code>; short-lived <code>fixed</code> pins fail under NativeAOT (<code>GltfLoader</code> copies into native memory).</li>
+<li><strong>Conventions:</strong> Booleans are <code>int</code>; release every parsed <code>Data*</code> via <code>Cgltf.Free</code>.</li>
+</ul>
+<h2 id="stb_image-weftnativestb">stb_image (<code>Weft.Native.Stb</code>)<a class="headerlink" href="#stb_image-weftnativestb" title="Permanent link">&para;</a></h2>
+<p>Decodes PNG, JPEG, BMP, TGA, GIF, PSD, HDR, PIC, and PNM images from memory (class <code>Stbi</code>).</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">ch</span><span class="p">;</span>
+<span class="kt">byte</span><span class="o">*</span><span class="w"> </span><span class="n">pixels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Stbi</span><span class="p">.</span><span class="n">LoadFromMemory</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">len</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ch</span><span class="p">,</span><span class="w"> </span><span class="n">Stbi</span><span class="p">.</span><span class="n">RgbAlpha</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pixels</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">InvalidDataException</span><span class="p">(</span><span class="n">Marshal</span><span class="p">.</span><span class="n">PtrToStringUTF8</span><span class="p">((</span><span class="n">IntPtr</span><span class="p">)</span><span class="n">Stbi</span><span class="p">.</span><span class="n">FailureReason</span><span class="p">()));</span>
+<span class="c1">// upload w * h * 4 bytes...</span>
+<span class="n">Stbi</span><span class="p">.</span><span class="n">ImageFree</span><span class="p">(</span><span class="n">pixels</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li><strong>Memory only:</strong> No file I/O API; read bytes via VFS first. <code>Stbi.InfoFromMemory</code> queries dimensions without decoding.</li>
+<li><strong>Ownership:</strong> Passing <code>Stbi.RgbAlpha</code> guarantees 4-channel 8-bit output; always free pixels with <code>Stbi.ImageFree</code>.</li>
+</ul>
+<h2 id="libktx-weftnativektx">libktx (<code>Weft.Native.Ktx</code>)<a class="headerlink" href="#libktx-weftnativektx" title="Permanent link">&para;</a></h2>
+<p>Reads KTX 1/2 textures, transcodes Basis Universal (ETC1S/UASTC), and writes Basis/zstd-compressed KTX 2 at import (class <code>Ktx</code>, <code>ktx</code> prefix and <code>_e</code> enum suffix stripped).</p>
+<div class="highlight"><pre><span></span><code><span class="n">Texture2</span><span class="o">*</span><span class="w"> </span><span class="n">tex</span><span class="p">;</span>
+<span class="n">Ktx</span><span class="p">.</span><span class="n">Texture2CreateFromMemory</span><span class="p">(</span><span class="n">bytes</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">TextureCreateFlagBits</span><span class="p">.</span><span class="n">LoadImageData</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">tex</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Ktx</span><span class="p">.</span><span class="n">Texture2NeedsTranscoding</span><span class="p">(</span><span class="n">tex</span><span class="p">))</span>
+<span class="w">    </span><span class="n">Ktx</span><span class="p">.</span><span class="n">Texture2TranscodeBasis</span><span class="p">(</span><span class="n">tex</span><span class="p">,</span><span class="w"> </span><span class="n">TranscodeFmt</span><span class="p">.</span><span class="n">TtfBc7Rgba</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span><span class="w"> </span><span class="c1">// BC7, ASTC 4x4, or RGBA8 fallback</span>
+<span class="k">nuint</span><span class="w"> </span><span class="n">offset</span><span class="p">;</span>
+<span class="n">Ktx</span><span class="p">.</span><span class="n">Texture2GetImageOffset</span><span class="p">(</span><span class="n">tex</span><span class="p">,</span><span class="w"> </span><span class="n">level</span><span class="p">,</span><span class="w"> </span><span class="n">layer</span><span class="p">,</span><span class="w"> </span><span class="n">face</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">offset</span><span class="p">);</span>
+<span class="n">Ktx</span><span class="p">.</span><span class="n">Texture2Destroy</span><span class="p">(</span><span class="n">tex</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li><strong>Build scope:</strong> Includes Basis Universal UASTC encoder (<code>BasisEncoder</code>, <a href="../../../manual/assets/import/#texture-settings">Asset import</a>) and zstd deflate; omits ASTC encoder and GL/Vulkan upload helpers.</li>
+</ul>
+<h2 id="slang-weftnativeslang">Slang (<code>Weft.Native.Slang</code>)<a class="headerlink" href="#slang-weftnativeslang" title="Permanent link">&para;</a></h2>
+<p>Compiles Slang shaders to SPIR-V 1.6 (Vulkan 1.3, row-major matrices, preserved entry-point names) via <code>Native/slang_c</code> (class <code>Slang</code>).</p>
+<div class="highlight"><pre><span></span><code><span class="n">Session</span><span class="o">*</span><span class="w"> </span><span class="n">session</span><span class="p">;</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">desc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SessionDesc</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">SearchPaths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">paths</span><span class="p">,</span><span class="w"> </span><span class="n">SearchPathCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">count</span><span class="p">,</span><span class="w"> </span><span class="n">Optimization</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">};</span>
+<span class="n">Slang</span><span class="p">.</span><span class="n">SessionCreate</span><span class="p">(</span><span class="o">&amp;</span><span class="n">desc</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">session</span><span class="p">);</span>
+<span class="n">Result</span><span class="o">*</span><span class="w"> </span><span class="n">res</span><span class="p">;</span>
+<span class="n">Slang</span><span class="p">.</span><span class="n">Compile</span><span class="p">(</span><span class="n">session</span><span class="p">,</span><span class="w"> </span><span class="n">moduleName</span><span class="p">,</span><span class="w"> </span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="n">source</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">res</span><span class="p">);</span>
+<span class="kt">byte</span><span class="o">*</span><span class="w"> </span><span class="n">spirv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">byte</span><span class="o">*</span><span class="p">)</span><span class="n">Slang</span><span class="p">.</span><span class="n">ResultSpirv</span><span class="p">(</span><span class="n">res</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">size</span><span class="p">);</span>
+<span class="n">Slang</span><span class="p">.</span><span class="n">ResultDestroy</span><span class="p">(</span><span class="n">res</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li><strong>Runtime &amp; mods:</strong> Ships with the runtime so mods can compile <code>.slang</code> modules on demand. Passing <code>source = null</code> loads <code>&lt;moduleName&gt;.slang</code> from <code>SearchPaths</code>.</li>
+<li><strong>Metadata:</strong> <code>Result</code> exposes diagnostics (<code>ResultStatus &lt; 0</code>), Slang JSON reflection, and included file paths for cache invalidation.</li>
+</ul>
+<h2 id="jolt-physics-weftnativejolt">Jolt Physics (<code>Weft.Native.Jolt</code>)<a class="headerlink" href="#jolt-physics-weftnativejolt" title="Permanent link">&para;</a></h2>
+<p>Wraps Jolt Physics behind a ~100-function C API in <code>Native/jolt/weft_jolt.h</code> (class <code>Jolt</code>, <code>Aj</code>-prefixed structs). Engine integration is documented in <a href="../../../manual/physics/physics/">Physics</a> and <a href="../../hosting/physics-components/#joints">Physics components</a>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">Jolt</span><span class="p">.</span><span class="n">Init</span><span class="p">();</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">desc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AjWorldDesc</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">MaxBodies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10240</span><span class="p">,</span><span class="w"> </span><span class="n">MaxBodyPairs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">65536</span><span class="p">,</span><span class="w"> </span><span class="n">MaxContactConstraints</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20480</span><span class="p">,</span>
+<span class="w">    </span><span class="n">TempBufferBytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">32</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="n">Threads</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">EventCapacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4096</span><span class="p">,</span><span class="w"> </span><span class="n">VelocitySteps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">PositionSteps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Gravity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AjVec3</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">9.81f</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
+<span class="n">AjWorld</span><span class="o">*</span><span class="w"> </span><span class="n">world</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Jolt</span><span class="p">.</span><span class="n">WorldCreate</span><span class="p">(</span><span class="o">&amp;</span><span class="n">desc</span><span class="p">);</span>
+<span class="n">AjShape</span><span class="o">*</span><span class="w"> </span><span class="n">ball</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Jolt</span><span class="p">.</span><span class="n">ShapeSphere</span><span class="p">(</span><span class="mf">0.5f</span><span class="p">);</span>
+<span class="kt">uint</span><span class="w"> </span><span class="n">body</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Jolt</span><span class="p">.</span><span class="n">BodyCreate</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">bodyDesc</span><span class="p">);</span>
+<span class="n">Jolt</span><span class="p">.</span><span class="n">WorldUpdate</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="mf">1f</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">60</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li><strong>Fixed build configuration (<code>Native/jolt/CMakeLists.txt</code>):</strong></li>
+<li><code>JPH_DOUBLE_PRECISION</code>: <code>AjRVec3</code> positions are <code>double3</code>; rotations/velocities/scales are <code>float</code>.</li>
+<li><code>JPH_CROSS_PLATFORM_DETERMINISTIC</code>: identical bit-level simulation across OS/CPU/thread counts (~8% cost, no FMA).</li>
+<li><code>JPH_OBJECT_LAYER_BITS=32</code>: low 16 bits = group (14 layers + static/sensor broadphase markers); high 16 bits = collision mask.</li>
+<li>Baseline SSE 4.2 (<code>-DWEFT_JOLT_AVX2=ON</code> optional); no C++ exceptions, RTTI, or runtime SIMD dispatch; debug renderer compiled in (<code>aj_world_draw_debug</code>).</li>
+<li><strong>Handles &amp; memory:</strong> Shapes are ref-counted (<code>ShapeRelease</code>). Bodies are 32-bit IDs. Overflowing <code>TempBufferBytes</code> falls back to heap allocation. Nothing throws; failures return false/null.</li>
+<li><strong>Events:</strong> Worker-thread contact/activation listeners append to a bounded mutex-protected native queue (<code>EventsDropped</code> tracks overflow). Drain after <code>WorldUpdate</code> via <code>EventsTake</code> (<code>ContactAdded</code>, <code>ContactRemoved</code>, <code>BodyActivated</code>, <code>BodyDeactivated</code>). Sensors always report (<code>EventSensor</code>); other bodies opt in via <code>AjBodyDesc.Events</code>. <code>IgnorePair</code>/<code>AllowPair</code> suppress pair contacts.</li>
+</ul>
+<p><a id="jolt-queries"></a><strong>Full query API:</strong> Takes <code>AjQueryFilter*</code> (null = all; <code>Mask</code>, <code>Flags</code>: <code>QueryTriggers</code>/<code>QueryBackFaces</code>, <code>Ignore</code> array) and returns <code>AjQueryHit</code> structs. List functions write up to <code>capacity</code> and return total count (0 capacity sizes buffer). Shapes are unscaled (<code>ShapeScaled</code> for scale); initial overlap reports fraction <code>0</code> with deepest contact; back faces default off (unlike legacy <code>Raycast</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RaycastAll</code></td>
+<td>All intersected surfaces, nearest first (multiple hits per mesh possible).</td>
+</tr>
+<tr>
+<td><code>CastShape</code>, <code>CastShapeAll</code></td>
+<td>Sweeps any <code>AjShape*</code> along direction; first hit or nearest per body.</td>
+</tr>
+<tr>
+<td><code>OverlapShape</code></td>
+<td>Overlapping bodies at pose, one deepest contact per body, deepest first.</td>
+</tr>
+<tr>
+<td><code>ClosestPoint</code></td>
+<td>Nearest point on one body within range, with normal, distance, and inside flag.</td>
+</tr>
+<tr>
+<td><code>CollidePoint</code></td>
+<td>All bodies containing a point, once each.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="v-hacd-weftnativevhacd">V-HACD (<code>Weft.Native.Vhacd</code>)<a class="headerlink" href="#v-hacd-weftnativevhacd" title="Permanent link">&para;</a></h2>
+<p>Computes approximate convex decompositions for dynamic collision meshes behind <code>Native/vhacd/weft_vhacd.h</code> (class <code>Vhacd</code>). Kept separate from <code>jolt</code> because only the model importer calls it.</p>
+<div class="highlight"><pre><span></span><code><span class="n">VhSettings</span><span class="w"> </span><span class="n">settings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Vhacd</span><span class="p">.</span><span class="n">DefaultSettings</span><span class="p">();</span>
+<span class="n">settings</span><span class="p">.</span><span class="n">MaxHulls</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
+<span class="n">VhResult</span><span class="o">*</span><span class="w"> </span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Vhacd</span><span class="p">.</span><span class="n">Decompose</span><span class="p">(</span><span class="n">points</span><span class="p">,</span><span class="w"> </span><span class="n">vertexCount</span><span class="p">,</span><span class="w"> </span><span class="n">indices</span><span class="p">,</span><span class="w"> </span><span class="n">triCount</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">settings</span><span class="p">);</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">uint</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Vhacd</span><span class="p">.</span><span class="n">ResultHullCount</span><span class="p">(</span><span class="n">res</span><span class="p">);</span><span class="w"> </span><span class="n">h</span><span class="o">++</span><span class="p">)</span>
+<span class="w">    </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">hull</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Vhacd</span><span class="p">.</span><span class="n">HullVertices</span><span class="p">(</span><span class="n">res</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">);</span>
+<span class="n">Vhacd</span><span class="p">.</span><span class="n">ResultFree</span><span class="p">(</span><span class="n">res</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li><strong>API:</strong> <code>DefaultSettings</code> (16 hulls, 100k resolution, 64 verts/hull, 1% volume error, depth 10), <code>Decompose</code>, <code>ConvexHull</code> (QuickHull), <code>ResultHullCount</code>/<code>HullVertexCount</code>/<code>HullVertices</code>/<code>HullVolume</code>, <code>ResultFree</code>.</li>
+<li><strong>Determinism &amp; errors:</strong> Single-threaded with strict FP (no FMA) for stable import artifacts. Invalid meshes or OOM return null without throwing. Used by <code>ModelCollision.Bake</code> (<a href="../../content/loading/#collision-shapes">Content</a>).</li>
+</ul>
+<h2 id="recast-navigation-weftnativerecast">Recast Navigation (<code>Weft.Native.Recast</code>)<a class="headerlink" href="#recast-navigation-weftnativerecast" title="Permanent link">&para;</a></h2>
+<p>Wraps Recast, Detour, DetourCrowd, and DetourTileCache 1.6.0 behind <code>Native/recast/weft_recast.h</code> (class <code>Recast</code>, <code>nv_</code> stripped, <code>Nv</code>-prefixed types). Coordinates are meters, Y-up; tiles index <code>(tx, ty)</code> along <code>(X, Z)</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">NvBakeConfig</span><span class="w"> </span><span class="n">cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Recast</span><span class="p">.</span><span class="n">BakeConfigDefault</span><span class="p">();</span>
+<span class="n">NvStatus</span><span class="w"> </span><span class="n">st</span><span class="p">;</span>
+<span class="n">NvBlob</span><span class="o">*</span><span class="w"> </span><span class="n">tile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Recast</span><span class="p">.</span><span class="n">BakeTile</span><span class="p">(</span><span class="o">&amp;</span><span class="n">cfg</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">geom</span><span class="p">,</span><span class="w"> </span><span class="n">volumes</span><span class="p">,</span><span class="w"> </span><span class="n">volCount</span><span class="p">,</span><span class="w"> </span><span class="n">tx</span><span class="p">,</span><span class="w"> </span><span class="n">ty</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">st</span><span class="p">);</span>
+<span class="n">NvNavmesh</span><span class="o">*</span><span class="w"> </span><span class="n">mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Recast</span><span class="p">.</span><span class="n">NavmeshCreate</span><span class="p">(</span><span class="o">&amp;</span><span class="n">desc</span><span class="p">);</span>
+<span class="n">Recast</span><span class="p">.</span><span class="n">NavmeshAddTile</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span><span class="w"> </span><span class="n">tile</span><span class="o">-&gt;</span><span class="n">Data</span><span class="p">,</span><span class="w"> </span><span class="n">tile</span><span class="o">-&gt;</span><span class="n">Size</span><span class="p">);</span>
+<span class="n">NvQuery</span><span class="o">*</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Recast</span><span class="p">.</span><span class="n">QueryCreate</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span><span class="w"> </span><span class="mi">2048</span><span class="p">,</span><span class="w"> </span><span class="mi">256</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li><strong>Baking &amp; threading:</strong> <code>BakeTile</code> reads no shared state and runs concurrently across worker threads; returns null + <code>Empty</code> if unwalkable. Area <code>0</code> cuts holes; <code>1..63</code> are walkable (<code>config.AreaFlags</code> defaults to <code>FlagWalk</code>). Built with strict FP (<code>-ffp-contract=off</code>, <code>/fp:precise</code>); deterministic bytes regardless of tile order.</li>
+<li><strong>Navmesh &amp; serialization (<code>NVMS</code>):</strong> <code>NavmeshSerialize</code>/<code>NavmeshDeserialize</code> store tiles deterministically in <code>(layer, z, x)</code> order (little-endian, validated on load; embedded inside <code>.wnav</code> files):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Magic <code>NVMS</code> (<code>4E 56 4D 53</code>), <code>u32</code> version (<code>1</code>)</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>f32</code> origin <code>(x, y, z)</code>, <code>f32</code> tile width/height, <code>u32</code> max tiles, <code>u32</code> max polys/tile</td>
+</tr>
+<tr>
+<td>36</td>
+<td><code>u32</code> tile count, then per tile: <code>u32</code> size + Detour <code>DT_NAVMESH_VERSION</code> tile bytes</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Queries:</strong> One <code>NvQuery*</code> per thread; navmesh must outlive it. Supports <code>QueryNearestPoint</code>, <code>QueryFindPath</code> (returns <code>Partial</code> if unreachable), <code>QueryIsReachable</code>, <code>QueryRaycast</code>, seeded <code>QueryRandomPoint</code>/<code>QueryRandomPointAround</code>, and <code>QueryAreaAt</code>, filtered by <code>NvFilter</code> (include/exclude flags + 64 area costs).</li>
+<li><strong>Crowds:</strong> <code>CrowdCreate</code>/<code>CrowdAddAgent</code>/<code>CrowdUpdate</code> drive <code>dtCrowd</code> in fixed steps (1/30–1/60 s); caller applies resulting poses. Avoidance slots 0–3 hold <code>AvoidancePreset(0..3)</code> (5/5/7/9 divisions). <strong>Caveat:</strong> Detour leaves an avoidance sample uninitialized for even <code>AdaptiveDivs</code>, so <code>CrowdSetAvoidance</code> forces odd values.</li>
+<li><strong>Tile cache:</strong> <code>BakeTileLayers</code> + <code>TilecacheAddLayer</code> + <code>TilecacheBuildTile</code> (mesh needs <code>layersPerTile</code> 2–3). <code>TilecacheAddCylinder</code>/<code>AddBox</code>/<code>RemoveObstacle</code> queue requests processed incrementally by <code>TilecacheUpdate(maxTiles)</code>. Max 8 tiles/obstacle, 64 pending requests (<code>ErrFull</code>), uncompressed byte layers; add all layers before obstacles.</li>
+</ul>
+<h2 id="tracy-weftnativetracy">Tracy (<code>Weft.Native.Tracy</code>)<a class="headerlink" href="#tracy-weftnativetracy" title="Permanent link">&para;</a></h2>
+<p>Wraps the vendored Tracy 0.15.1 client (<code>ThirdParty/tracy</code>) behind <code>Native/tracy/weft_tracy.h</code> (class <code>Tracy</code>, <code>tr_</code> stripped) for <a href="../../core/tracy/">Profiling with Tracy</a>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Tracy</span><span class="p">.</span><span class="n">Enabled</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">ulong</span><span class="w"> </span><span class="n">site</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Tracy</span><span class="p">.</span><span class="n">Site</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">nameLen</span><span class="p">,</span><span class="w"> </span><span class="n">file</span><span class="p">,</span><span class="w"> </span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="n">func</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="p">);</span>
+<span class="w">    </span><span class="n">TrZone</span><span class="w"> </span><span class="n">zone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Tracy</span><span class="p">.</span><span class="n">ZoneBegin</span><span class="p">(</span><span class="n">site</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">// ... work ...</span>
+<span class="w">    </span><span class="n">Tracy</span><span class="p">.</span><span class="n">ZoneEnd</span><span class="p">(</span><span class="n">zone</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><strong>Build &amp; overhead:</strong> On-demand mode on localhost only; delayed thread init (&lt;1 ms load); call stacks, sampling, code transfer, and frame images disabled. <code>-DWEFT_TRACY=OFF</code> compiles all entry points as no-ops.</li>
+<li><strong>API &amp; lifetime:</strong> <code>Site</code>/<code>Name</code> handles are registered once and never freed. Supports CPU zones (<code>TrZone</code> by value), <code>FrameMark</code>/<code>Plot</code>/<code>Message</code>/<code>ThreadName</code>, and custom GPU timestamp contexts (<code>GpuContext</code>, <code>GpuZoneBegin</code>/<code>End</code>).</li>
+<li><strong>Wrapper:</strong> Called exclusively by <code>Weft.Core.Diagnostics.Profiler</code>; a missing library (normal in exported games) disables profiling cleanly.</li>
+</ul>
+<h2 id="rmlui-weftnativermlui">RmlUi (<code>Weft.Native.RmlUi</code>)<a class="headerlink" href="#rmlui-weftnativermlui" title="Permanent link">&para;</a></h2>
+<p>Wraps RmlUi 6.3 behind an 85-function C API in <code>Native/rmlui/weft_rmlui.h</code> (class <code>Rml</code>, <code>Ar</code>-prefixed structs), linked against FreeType with hidden C++ symbols (<code>RMLUI_STATIC_LIB</code>). See <a href="../../../manual/ui/">UI</a>.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArHost</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint</span><span class="p">)</span><span class="k">sizeof</span><span class="p">(</span><span class="n">ArHost</span><span class="p">),</span><span class="w"> </span><span class="n">User</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="n">CompileGeometry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">CompileGeo</span><span class="p">,</span>
+<span class="w">    </span><span class="n">RenderGeometry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">RenderGeo</span><span class="p">,</span><span class="w"> </span><span class="n">ReadFile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ReadFile</span><span class="p">,</span><span class="w"> </span><span class="n">OnEvent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">OnEvent</span><span class="w"> </span><span class="p">};</span>
+<span class="n">Rml</span><span class="p">.</span><span class="n">Initialize</span><span class="p">(</span><span class="o">&amp;</span><span class="n">host</span><span class="p">);</span>
+<span class="n">ArContext</span><span class="o">*</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Rml</span><span class="p">.</span><span class="n">ContextCreate</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="mi">1280</span><span class="p">,</span><span class="w"> </span><span class="mi">720</span><span class="p">);</span>
+<span class="kt">ulong</span><span class="w"> </span><span class="n">doc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Rml</span><span class="p">.</span><span class="n">ContextLoadDocumentText</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span><span class="w"> </span><span class="n">rml</span><span class="p">,</span><span class="w"> </span><span class="n">url</span><span class="p">);</span>
+<span class="n">Rml</span><span class="p">.</span><span class="n">DocumentShow</span><span class="p">(</span><span class="n">doc</span><span class="p">);</span><span class="w"> </span><span class="n">Rml</span><span class="p">.</span><span class="n">ContextUpdate</span><span class="p">(</span><span class="n">ctx</span><span class="p">);</span><span class="w"> </span><span class="n">Rml</span><span class="p">.</span><span class="n">ContextRender</span><span class="p">(</span><span class="n">ctx</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li><strong>Host callbacks (<code>ArHost</code>):</strong> Filled with <code>[UnmanagedCallersOnly]</code> pointers for rendering (<code>ArVertex</code>, 20 bytes, premultiplied alpha), textures, system services (time, log, cursor, clipboard), VFS <code>read_file</code> (<code>ar_sink_write</code>), and optional RmlUi 6 effects (clip masks, layers, blur/drop-shadow/4×5 color-matrix filters, gradient shaders; <code>backdrop-filter</code> not forwarded). Null callbacks are skipped.</li>
+<li><strong>Generational handles:</strong> Elements are 64-bit generational handles backed by observer pointers (stale handles safely fail). Created elements are caller-owned until attached (<code>ElementAppendChild</code>/<code>InsertBefore</code>); release returned/event handles with <code>ElementRelease</code>.</li>
+<li><strong>Events, scripts &amp; data models:</strong> <code>ElementAddListener</code> returns a token dispatched synchronously to <code>on_event</code>. <code>&lt;script&gt;</code>/<code>on*</code> route through <code>ArDocument</code> callbacks (<code>&lt;head&gt;</code> scripts execute before body). Data models (<code>DataModelCreate</code>/<code>Bind</code>/<code>Dirty</code>) store values in host callbacks via <code>ArVariant</code>.</li>
+<li><strong>Text, fonts &amp; base style:</strong> Text getters use <code>snprintf</code>-style buffers (<code>-1</code> if absent). <code>LoadFont</code> copies bytes until shutdown. Call <code>SetBaseStyle</code> to provide a user-agent stylesheet (otherwise <code>div</code> defaults to <code>display: inline</code>).</li>
+</ul>
+<h2 id="imguizmo-implot-and-imnodes">ImGuizmo, ImPlot and imnodes<a class="headerlink" href="#imguizmo-implot-and-imnodes" title="Permanent link">&para;</a></h2>
+<p>Dear ImGui add-ons compiled directly into <code>cimgui</code> (<code>Native/imgui/CMakeLists.txt</code>) behind internal C shims (<code>weft_imguizmo.h</code>, <code>weft_implot.h</code>, <code>weft_imnodes.h</code>), exporting zero C++ symbols. Bound as <code>Weft.Native.ImGuizmo</code> (<code>Gizmo</code>), <code>Weft.Native.ImPlot</code> (<code>Plot</code>), and <code>Weft.Native.ImNodes</code> (<code>Nodes</code>).</p>
+<div class="highlight"><pre><span></span><code><span class="n">Plot</span><span class="p">.</span><span class="n">CreateContext</span><span class="p">();</span><span class="w"> </span><span class="n">Nodes</span><span class="p">.</span><span class="n">CreateContext</span><span class="p">();</span><span class="w"> </span><span class="c1">// after ImGui context is current</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Plot</span><span class="p">.</span><span class="n">BeginPlot</span><span class="p">(</span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Plot</span><span class="p">.</span><span class="n">PlotLineF</span><span class="p">(</span><span class="n">series</span><span class="p">,</span><span class="w"> </span><span class="n">values</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="n">Plot</span><span class="p">.</span><span class="n">DefaultSpec</span><span class="p">());</span>
+<span class="w">    </span><span class="n">Plot</span><span class="p">.</span><span class="n">EndPlot</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="n">Gizmo</span><span class="p">.</span><span class="n">Manipulate</span><span class="p">(</span><span class="n">view</span><span class="p">,</span><span class="w"> </span><span class="n">proj</span><span class="p">,</span><span class="w"> </span><span class="n">operation</span><span class="p">,</span><span class="w"> </span><span class="n">mode</span><span class="p">,</span><span class="w"> </span><span class="n">matrix</span><span class="p">,</span><span class="w"> </span><span class="n">delta</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li><strong>Context sharing:</strong> All three operate on <code>cimgui</code>'s active ImGui context; <code>ImGuiHost</code> creates and binds the ImPlot and imnodes contexts alongside it.</li>
+<li><strong>Conventions:</strong> ImPlot templates export <code>_f</code>/<code>_d</code> variants with <code>AplotSpec</code> (<code>Plot.DefaultSpec</code>). ImGuizmo uses column-major 16-float matrices. imnodes uses caller-managed integer IDs for nodes, pins, and links. Enums are <code>static_assert</code>-checked against upstream headers.</li>
+</ul>
+<h2 id="openal-soft-weftnativeopenal">OpenAL Soft (<code>Weft.Native.OpenAL</code>)<a class="headerlink" href="#openal-soft-weftnativeopenal" title="Permanent link">&para;</a></h2>
+<p>Direct C bindings to OpenAL 1.1 plus OpenAL Soft extensions (class <code>OpenAL</code>) backing <a href="../../../manual/audio/">Audio</a>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">ALCdevice</span><span class="o">*</span><span class="w"> </span><span class="n">dev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OpenAL</span><span class="p">.</span><span class="n">AlcLoopbackOpenDeviceSOFT</span><span class="p">(</span><span class="k">null</span><span class="p">);</span><span class="w"> </span><span class="c1">// or AlcOpenDevice(null)</span>
+<span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">attrs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">OpenAL</span><span class="p">.</span><span class="n">AlcFormatChannelsSoft</span><span class="p">,</span><span class="w"> </span><span class="n">OpenAL</span><span class="p">.</span><span class="n">AlcStereoSoft</span><span class="p">,</span><span class="w"> </span><span class="n">OpenAL</span><span class="p">.</span><span class="n">AlcFormatTypeSoft</span><span class="p">,</span>
+<span class="w">               </span><span class="n">OpenAL</span><span class="p">.</span><span class="n">AlcFloatSoft</span><span class="p">,</span><span class="w"> </span><span class="n">OpenAL</span><span class="p">.</span><span class="n">AlcFrequency</span><span class="p">,</span><span class="w"> </span><span class="mi">48000</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">];</span>
+<span class="k">fixed</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">attrs</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OpenAL</span><span class="p">.</span><span class="n">AlcCreateContext</span><span class="p">(</span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="n">OpenAL</span><span class="p">.</span><span class="n">AlcMakeContextCurrent</span><span class="p">(</span><span class="n">ctx</span><span class="p">);</span>
+<span class="n">OpenAL</span><span class="p">.</span><span class="n">AlcRenderSamplesSOFT</span><span class="p">(</span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="n">mix</span><span class="p">,</span><span class="w"> </span><span class="mi">1024</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li><strong>Scope &amp; naming:</strong> Capitalized C names (<code>AlGenBuffers</code>, <code>AlcOpenDevice</code>, <code>AlSourceRelative</code>). Includes EFX (<code>AlGenEffects</code>, <code>AlFilterf</code>) and <code>ALC_SOFT_loopback</code> for headless mixing; excludes <code>*Direct</code>, EAX, debug extension, and float parameter min/max macros.</li>
+<li><strong>Licensing &amp; errors:</strong> LGPL shared library shipped dynamically beside the binary (<code>Legal/THIRD_PARTY_NOTICES.md</code>). Poll errors via <code>AlGetError</code>/<code>AlcGetError</code>.</li>
+</ul>
+<h2 id="audio-decoders-weftnativeaudiodecode">Audio decoders (<code>Weft.Native.AudioDecode</code>)<a class="headerlink" href="#audio-decoders-weftnativeaudiodecode" title="Permanent link">&para;</a></h2>
+<p>Decodes WAV, FLAC, Ogg Vorbis, and MP3 from memory via a 4-function shim over <code>dr_libs</code> and <code>stb_vorbis</code> (<code>Native/audio_decode/weft_audio.h</code>, class <code>AudioDecode</code>).</p>
+<div class="highlight"><pre><span></span><code><span class="n">AaInfo</span><span class="w"> </span><span class="n">info</span><span class="p">;</span>
+<span class="n">AaDecoder</span><span class="o">*</span><span class="w"> </span><span class="n">dec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AudioDecode</span><span class="p">.</span><span class="n">Open</span><span class="p">(</span><span class="n">bytes</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="k">nuint</span><span class="p">)</span><span class="n">len</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">info</span><span class="p">);</span><span class="w"> </span><span class="c1">// null if unsupported</span>
+<span class="kt">ulong</span><span class="w"> </span><span class="n">frames</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AudioDecode</span><span class="p">.</span><span class="n">Read</span><span class="p">(</span><span class="n">dec</span><span class="p">,</span><span class="w"> </span><span class="n">samples</span><span class="p">,</span><span class="w"> </span><span class="mi">4096</span><span class="p">);</span><span class="w">         </span><span class="c1">// interleaved float32; 0 at EOF</span>
+<span class="n">AudioDecode</span><span class="p">.</span><span class="n">Close</span><span class="p">(</span><span class="n">dec</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li><strong>Memory &amp; I/O:</strong> Detects format from magic bytes; outputs interleaved 32-bit floats at source channels/sample rate; supports <code>Rewind</code>. Never touches disk—caller must keep input memory alive until <code>Close</code>.</li>
+</ul>
+<h2 id="gamenetworkingsockets-weftnativenet">GameNetworkingSockets (<code>Weft.Native.Net</code>)<a class="headerlink" href="#gamenetworkingsockets-weftnativenet" title="Permanent link">&para;</a></h2>
+<p>Wraps Valve's GameNetworkingSockets behind <code>Native/net/weft_net.h</code> (shim <code>weft_net</code>, class <code>Net</code>) to avoid platform-specific C++ struct packing and callbacks. Backs <a href="../../../manual/network/network/">Network</a>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">Net</span><span class="p">.</span><span class="n">Init</span><span class="p">(</span><span class="n">err</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">);</span><span class="w"> </span><span class="c1">// ref-counted; pair with Net.Shutdown</span>
+<span class="n">AnHost</span><span class="o">*</span><span class="w"> </span><span class="n">host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Net</span><span class="p">.</span><span class="n">HostCreate</span><span class="p">();</span>
+<span class="kt">ushort</span><span class="w"> </span><span class="n">port</span><span class="p">;</span><span class="w"> </span><span class="n">Net</span><span class="p">.</span><span class="n">Listen</span><span class="p">(</span><span class="n">host</span><span class="p">,</span><span class="w"> </span><span class="mi">27020</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">port</span><span class="p">);</span>
+<span class="kt">uint</span><span class="w"> </span><span class="n">conn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Net</span><span class="p">.</span><span class="n">Connect</span><span class="p">(</span><span class="n">host</span><span class="p">,</span><span class="w"> </span><span class="s">"127.0.0.1:27020"</span><span class="n">u8</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Net</span><span class="p">.</span><span class="n">Poll</span><span class="p">(</span><span class="n">host</span><span class="p">,</span><span class="w"> </span><span class="n">events</span><span class="p">,</span><span class="w"> </span><span class="mi">256</span><span class="p">);</span>
+<span class="n">Net</span><span class="p">.</span><span class="n">Send</span><span class="p">(</span><span class="n">host</span><span class="p">,</span><span class="w"> </span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="n">bytes</span><span class="p">,</span><span class="w"> </span><span class="n">len</span><span class="p">,</span><span class="w"> </span><span class="n">reliable</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">,</span><span class="w"> </span><span class="n">lane</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li><strong>Threading &amp; lifetime:</strong> <code>Poll</code> returns <code>AnEvent</code> structs (<code>Incoming</code>, <code>Connected</code>, <code>Message</code>, <code>Disconnected</code>) on the caller's thread so managed code never runs inside GNS callbacks. Message buffers and strings stay valid only until the next <code>Poll</code>.</li>
+<li><strong>Optional dependency:</strong> Requires <code>libGameNetworkingSockets</code> alongside <code>weft_net</code>; missing library fails <code>NativeLibraries.TryLoad</code> and disables networking.</li>
+</ul>
+<h2 id="steamworks-weftnativesteam">Steamworks (<code>Weft.Native.Steam</code>)<a class="headerlink" href="#steamworks-weftnativesteam" title="Permanent link">&para;</a></h2>
+<p>Direct bindings to Valve's flat C API (<code>steam_api.dll</code>/<code>libsteam_api.so</code>/<code>libsteam_api.dylib</code>, class <code>Steam</code>) backing <a href="../../../manual/network/steam/">Steam</a>.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">byte</span><span class="o">*</span><span class="w"> </span><span class="n">msg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">stackalloc</span><span class="w"> </span><span class="kt">byte</span><span class="p">[</span><span class="mi">1024</span><span class="p">];</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Steam</span><span class="p">.</span><span class="n">InitFlat</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">ESteamAPIInitResult</span><span class="p">.</span><span class="n">OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Steam</span><span class="p">.</span><span class="n">ManualDispatchInit</span><span class="p">();</span>
+<span class="w">    </span><span class="n">ISteamUser</span><span class="o">*</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Steam</span><span class="p">.</span><span class="n">SteamUserV023</span><span class="p">();</span>
+<span class="w">    </span><span class="kt">ulong</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Steam</span><span class="p">.</span><span class="n">UserGetSteamID</span><span class="p">(</span><span class="n">user</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><strong>Redistribution &amp; generation:</strong> Only Valve's <code>redistributable_bin</code> and committed generated bindings are in the repo; regenerate locally after <code>./build.sh sdk steam &lt;zip&gt;</code> via <code>./build.sh bindings steam</code> (parsed from <code>steam_api.json</code> + flat headers via <code>SteamApiParser</code>). Missing library disables Steam cleanly.</li>
+<li><strong>Interfaces &amp; callbacks:</strong> Versioned getters return Steam-owned opaque pointers (<code>ISteamUser*</code>); covers user, friends, utils, apps, user stats, remote storage, UGC, screenshots, and timeline (excludes networking, matchmaking, Steam Input, game server). Always use manual dispatch (<code>ManualDispatchRunFrame</code>/<code>GetNextCallback</code>/<code>GetAPICallResult</code>) so nothing runs on Steam threads.</li>
+<li><strong>Platform packing:</strong> Callback structs pack to 4 bytes on Linux/macOS and 8 on Windows (<code>Pack = SteamPack.Callback</code>, controlled by <code>WEFT_STEAM_PACK8</code>); always build for the target OS. Hungarian member prefixes are stripped (<code>m_unAppID</code> -&gt; <code>AppID</code>).</li>
+</ul>
+<h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
+<p><code>Tests/Weft.Native.Tests</code> verifies entry-point resolution, clang-matched struct layouts (including both Steamworks packings), and smoke/determinism tests for each library (<code>FreeTypeSmokeTests</code>, <code>JoltSmokeTests</code>, <code>VhacdSmokeTests</code>, <code>RecastSmokeTests</code>, <code>TracySmokeTests</code>, <code>RmlUiSmokeTests</code>); <code>Tests/Weft.DevTools.Tests/ImGuiExtensionTests</code> exercises ImPlot, ImGuizmo, and imnodes.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../bindings/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Native bindings">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Native bindings
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../platform/" class="md-footer__link md-footer__link--next" aria-label="Next: Platform">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Platform
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Weft Engine 0.2.2-alpha
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "toc.follow", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>
